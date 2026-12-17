@@ -1,0 +1,10 @@
+{
+  // Site estático da TEC3IT publicado no Cloudflare Workers (Static Assets)
+  "name": "tec3it",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./TEC3IT-site-/public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
