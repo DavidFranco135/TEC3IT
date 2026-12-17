@@ -166,8 +166,7 @@ p{margin:0}
 .sl-toggle.paused .ring .prg{animation-play-state:paused}
 @keyframes ringfill{to{stroke-dashoffset:0}}
 /* faded technology image behind the whole site */
-.sitebg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:url("assets/pcb.webp") center/cover no-repeat;opacity:.13;filter:saturate(.9)}
-.sitebg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0%,rgba(3,10,28,.55) 75%)}
+.netbg{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:.7}
 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
 .hero-copy{position:relative;z-index:2}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid rgba(248,112,0,.4);background:rgba(248,112,0,.08);font-size:13.5px;color:#ffd7b5;font-weight:500}
@@ -541,7 +540,7 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
 </head>
 <body>
 <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
-<div class="sitebg" aria-hidden="true"></div>
+<canvas class="netbg" id="netbg" aria-hidden="true"></canvas>
 <div class="ambient" aria-hidden="true"></div>
 <div class="spot" id="spot" aria-hidden="true"></div>
 <div class="util">
@@ -1440,6 +1439,80 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
     }, {passive:true});
     hero.querySelectorAll("[data-tab]").forEach(function(a){ a.addEventListener("click", function(){ var t = document.getElementById("t-" + a.dataset.tab); if (t) t.click(); }); });
+  })();
+
+  // ---- connectivity network behind the whole site ----
+  (function(){
+    var cv = document.getElementById("netbg"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), W = 0, H = 0, D = 170, nodes = [], packets = [], pings = [], G = {}, raf = null, last = 0, pingT = 0;
+    function size(){
+      W = innerWidth; H = innerHeight; cv.width = W; cv.height = H;
+      var n = Math.min(LITE ? 26 : 70, Math.round(W * H / (LITE ? 15000 : 21000)));
+      D = LITE ? 150 : 180; nodes = []; packets = [];
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * 6.283, sp = 0.05 + Math.random() * 0.12;
+        nodes.push({x:Math.random() * W, y:Math.random() * H, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp, hub:Math.random() < 0.12});
+      }
+    }
+    function near(a, except){
+      var best = [], i, b, dx, dy;
+      for (i = 0; i < nodes.length; i++) { b = nodes[i]; if (b === a || b === except) continue; dx = b.x - a.x; dy = b.y - a.y; if (dx * dx + dy * dy < D * D * 0.8) best.push(b); }
+      return best.length ? best[(Math.random() * best.length) | 0] : null;
+    }
+    function launch(a, hops){
+      a = a || nodes[(Math.random() * nodes.length) | 0]; var b = near(a); if (!b) return;
+      packets.push({a:a, b:b, t:0, v:0.010 + Math.random() * 0.012, hot:Math.random() < 0.6, hops:hops == null ? 2 + (Math.random() * 5 | 0) : hops});
+    }
+    var heroOn = true;
+    if (LITE && "IntersectionObserver" in window) new IntersectionObserver(function(es){ heroOn = es[0].intersectionRatio > 0.35; }, {threshold:[0, .35, .6]}).observe(document.getElementById("inicio"));
+    function frame(now){
+      raf = requestAnimationFrame(frame);
+      if (LITE) { if (heroOn && last) return; if (now - (G.t || 0) < (SCROLLING ? 90 : 50)) return; G.t = now; }
+      var dt = Math.min(60, now - (last || now)); last = now; var k = dt / 16;
+      ctx.clearRect(0, 0, W, H);
+      var i, j, a, b, dx, dy, d2, D2 = D * D;
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i]; a.x += a.vx * k; a.y += a.vy * k;
+        if (a.x < -20) a.x = W + 20; if (a.x > W + 20) a.x = -20; if (a.y < -20) a.y = H + 20; if (a.y > H + 20) a.y = -20;
+      }
+      ctx.lineWidth = 1;
+      for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+        a = nodes[i]; b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d2 = dx * dx + dy * dy;
+        if (d2 < D2) { ctx.strokeStyle = "rgba(110,150,230," + (0.16 * (1 - d2 / D2)).toFixed(3) + ")"; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        ctx.fillStyle = a.hub ? "rgba(255,154,61,.55)" : "rgba(150,185,255,.45)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.hub ? 2.4 : 1.4, 0, 6.283); ctx.fill();
+        if (a.hub) { ctx.strokeStyle = "rgba(255,154,61,.18)"; ctx.beginPath(); ctx.arc(a.x, a.y, 6, 0, 6.283); ctx.stroke(); }
+      }
+      while (packets.length < (LITE ? 8 : 22)) launch();
+      for (i = packets.length - 1; i >= 0; i--) {
+        var P = packets[i]; P.t += P.v * k;
+        if (P.t >= 1) {
+          packets.splice(i, 1);
+          if (P.hops > 0) { var nb = near(P.b, P.a); if (nb) packets.push({a:P.b, b:nb, t:0, v:P.v, hot:P.hot, hops:P.hops - 1}); }
+          else if (P.b.hub) pings.push({x:P.b.x, y:P.b.y, t:0});
+          continue;
+        }
+        var x = P.a.x + (P.b.x - P.a.x) * P.t, y = P.a.y + (P.b.y - P.a.y) * P.t;
+        var tx = P.a.x + (P.b.x - P.a.x) * Math.max(0, P.t - 0.18), ty = P.a.y + (P.b.y - P.a.y) * Math.max(0, P.t - 0.18);
+        var col = P.hot ? "255,154,61" : "120,200,255";
+        ctx.strokeStyle = "rgba(" + col + ",.35)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+        ctx.fillStyle = "rgba(" + col + ",.85)"; ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 6.283); ctx.fill();
+      }
+      pingT += dt; if (pingT > 2600) { pingT = 0; var hb = nodes.filter(function(n){ return n.hub; }); if (hb.length) { var h = hb[(Math.random() * hb.length) | 0]; pings.push({x:h.x, y:h.y, t:0}); } }
+      for (i = pings.length - 1; i >= 0; i--) {
+        var Q = pings[i]; Q.t += dt / 1600; if (Q.t >= 1) { pings.splice(i, 1); continue; }
+        ctx.strokeStyle = "rgba(255,154,61," + (0.3 * (1 - Q.t)).toFixed(3) + ")"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(Q.x, Q.y, 4 + Q.t * 46, 0, 6.283); ctx.stroke();
+      }
+    }
+    size();
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
+    if (REDUCE) { for (var r = 0; r < 12; r++) launch(); frame(performance.now()); cancelAnimationFrame(raf); raf = null; return; }
+    raf = requestAnimationFrame(frame);
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) { cancelAnimationFrame(raf); raf = null; } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } });
   })();
 
   // ---- circuit board in perspective, with data pulses (hero backdrop) ----
