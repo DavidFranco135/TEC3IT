@@ -116,9 +116,9 @@ p{margin:0}
 .slide.on .bg{transform:scale(1.02);transition:transform 10s cubic-bezier(.2,.6,.3,1)}
 .slide.img::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(3,10,28,.94) 0%,rgba(3,10,28,.72) 34%,rgba(3,10,28,.18) 66%,rgba(3,10,28,.05) 100%),linear-gradient(180deg,rgba(3,10,28,.5) 0%,transparent 25%,transparent 70%,rgba(3,10,28,.9) 100%)}
-.slide.img::before{content:"";position:absolute;top:0;bottom:0;left:-10%;width:2px;z-index:1;pointer-events:none;opacity:0;
+.slide.img::before,.slide.home::before{content:"";position:absolute;top:0;bottom:0;left:-10%;width:2px;z-index:5;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,transparent,rgba(255,154,61,.9) 30%,rgba(130,200,255,.9) 70%,transparent);box-shadow:0 0 24px 6px rgba(255,154,61,.35)}
-.slide.img.on::before{animation:sweep 1.3s cubic-bezier(.6,0,.3,1) .15s 1}
+.slide.img.on::before,.slide.home.on::before{animation:sweep 1.3s cubic-bezier(.6,0,.3,1) .15s 1}
 @keyframes sweep{0%{left:-2%;opacity:1}85%{opacity:1}100%{left:102%;opacity:0}}
 .slide-copy{max-width:640px}
 .slide-copy>*{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s ease}
@@ -463,10 +463,11 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
 .wa-float svg{width:30px;height:30px}
 
 /* one orchestrated entrance, in the hero only */
-.in-seq>*{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-.in-seq>*:nth-child(2){animation-delay:.08s}.in-seq>*:nth-child(3){animation-delay:.16s}.in-seq>*:nth-child(4){animation-delay:.24s}.in-seq>*:nth-child(5){animation-delay:.32s}
+.slide.home .hero-copy>*{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
+.slide.home.on .hero-copy>*{opacity:1;transform:none;transition:opacity .8s ease .85s,transform .9s cubic-bezier(.2,.7,.2,1) .85s}
+.slide.home.on .hero-copy>*:nth-child(2){transition-delay:.95s}.slide.home.on .hero-copy>*:nth-child(3){transition-delay:1.05s}.slide.home.on .hero-copy>*:nth-child(4){transition-delay:1.15s}.slide.home.on .hero-copy>*:nth-child(5){transition-delay:1.25s}
 @keyframes rise{to{opacity:1;transform:none}}
-.perimeter{opacity:0;animation:fade 1.4s .2s ease forwards}
+.perimeter{opacity:0;animation:fade 1.4s .9s ease forwards}
 @keyframes fade{to{opacity:1}}
 
 /* responsive */
@@ -539,6 +540,7 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
 "areaServed":["BR","Worldwide"],"knowsLanguage":["pt-BR","en"],
 "contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+55-21-99333-0234","email":"comercial@tec3it.com.br","availableLanguage":["Portuguese","English"]}}
 </script>
+<noscript><style>.slide.home{opacity:1;visibility:visible}.slide.home .hero-copy>*{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
@@ -605,9 +607,9 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
 <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques da TEC3IT" data-i18n-aria="sl.aria">
   <canvas class="circuit" id="circuit" aria-hidden="true"></canvas>
   <div class="slides" id="slides">
-  <div class="slide on" role="group" aria-roledescription="slide">
+  <div class="slide home" role="group" aria-roledescription="slide">
   <div class="wrap hero-grid">
-    <div class="hero-copy in-seq">
+    <div class="hero-copy">
       <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">Cibersegurança • Firewall de alta capacidade • Tecnologia</span></span>
       <h1><span data-i18n="hero.t1">Tecnologia que conecta.</span><span class="l2" data-i18n="hero.t2">Segurança que impulsiona.</span></h1>
       <p class="lead" data-i18n="hero.lead">A TEC3IT integra soluções de cibersegurança, firewalls de alta capacidade, conectividade e infraestrutura de TI para proteger, simplificar e preparar operações de empresas e órgãos públicos para os desafios do futuro.</p>
@@ -1386,8 +1388,8 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
   var h1 = document.querySelector(".hero h1");
   if (!REDUCE) {
     h1.style.height = h1.offsetHeight + "px"; h1.style.overflow = "hidden";
-    setTimeout(function(){ h1.style.height = ""; h1.style.overflow = ""; }, 1500);
-    h1.querySelectorAll("span").forEach(function(el, i){ setTimeout(function(){ scramble(el, 900); }, 150 + i * 260); });
+    setTimeout(function(){ h1.style.height = ""; h1.style.overflow = ""; }, 2400);
+    h1.querySelectorAll("span").forEach(function(el, i){ setTimeout(function(){ scramble(el, 900); }, 950 + i * 260); });
   }
   if ("IntersectionObserver" in window) {
     var tagObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { scramble(e.target, 700); tagObs.unobserve(e.target); } }); }, {threshold:1});
@@ -1412,6 +1414,7 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
     var hero = document.getElementById("inicio"), slides = hero.querySelectorAll(".slide"), segs = hero.querySelectorAll(".seg");
     var pauseBtn = document.getElementById("slPause"), n = slides.length, idx = 0, userPaused = false, DUR = 8000;
     hero.style.setProperty("--dur", DUR + "ms");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ slides[0].classList.add("on"); }); });
     slides.forEach(function(sl, i){ sl.setAttribute("aria-label", (i + 1) + " / " + n); if (i) sl.setAttribute("aria-hidden", "true"); });
     function go(i){
       i = (i + n) % n; if (i === idx) return;
@@ -1420,7 +1423,7 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
       var bar = segs[i].querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
       idx = i; HERO_IDX = i;
       slides[i].classList.add("on"); slides[i].removeAttribute("aria-hidden"); segs[i].classList.add("on");
-      if (i === 0) document.querySelectorAll(".hero h1 > span").forEach(function(el, k){ setTimeout(function(){ scramble(el, 700); }, 200 + k * 200); });
+      if (i === 0) document.querySelectorAll(".hero h1 > span").forEach(function(el, k){ setTimeout(function(){ scramble(el, 800); }, 950 + k * 220); });
       else { var t = slides[i].querySelector(".ttl"); setTimeout(function(){ scramble(t, 800); }, 450); }
     }
     var tog = document.getElementById("slToggle"), timer = null, remaining = DUR, startT = 0, paused = false;
