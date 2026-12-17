@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tec3it-9693a.web.app/sitemap.xml

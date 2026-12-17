@@ -1,0 +1,23 @@
+SITE TEC3IT - PUBLICAR NO FIREBASE
+
+1) Descompacte esta pasta no computador.
+2) De dois cliques em PUBLICAR-SITE.bat.
+   - Na primeira vez ele pede login: entre com a conta Google dona do projeto tec3it-9693a.
+   - O site fica em https://tec3it-9693a.web.app (e tambem tec3it-9693a.firebaseapp.com).
+3) Para atualizar o site depois: troque os arquivos da pasta "public" e rode o .bat de novo.
+
+DOMINIO PROPRIO (ex.: www.tec3it.com.br)
+- Firebase Console > Hosting > Adicionar dominio personalizado, e siga os registros DNS que ele mostrar.
+- Depois me avise: troco o endereco tec3it-9693a.web.app pelo dominio no index.html, robots.txt,
+  sitemap.xml e .well-known/security.txt.
+
+ANALYTICS
+- So liga depois que o visitante clica em "Aceitar" no aviso de cookies (LGPD).
+- Eventos medidos: visitas, cliques no WhatsApp e no e-mail, envios do formulario
+  (generate_lead) e troca de idioma.
+- Veja em Firebase Console > Analytics, ou no Google Analytics (G-B9GF4KFNBX).
+
+SEGURANCA
+- As protecoes do site (CSP, HSTS etc.) estao no firebase.json.
+- Se o codigo <script> do index.html for alterado, o hash no firebase.json precisa ser
+  atualizado, senao o site para de funcionar. Peca para regerar.

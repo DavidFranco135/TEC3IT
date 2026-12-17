@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030a1c">
+<title>TEC3IT | Cibersegurança, Firewalls de Alta Capacidade e Soluções de TI</title>
+<meta name="description" content="TEC3IT Tecnologia e Consultoria: cibersegurança, firewalls de alta capacidade, conectividade, infraestrutura, cloud, SOC e consultoria para empresas e governo, no Brasil e no exterior.">
+<meta name="keywords" content="TEC3IT, cibersegurança, cybersecurity, firewall de alta capacidade, next-generation firewall, NGFW, SOC, infraestrutura de TI, cloud, governo, setor público, Niterói">
+<meta name="author" content="TEC3IT Tecnologia e Consultoria Ltda.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tec3it-9693a.web.app">
+<link rel="alternate" hreflang="pt-BR" href="https://tec3it-9693a.web.app/">
+<link rel="alternate" hreflang="en" href="https://tec3it-9693a.web.app/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="TEC3IT">
+<meta property="og:title" content="TEC3IT | Cibersegurança, Firewalls de Alta Capacidade e Soluções de TI">
+<meta property="og:description" content="Cibersegurança, firewalls de alta capacidade e soluções de tecnologia para empresas e governo, no Brasil e no exterior.">
+<meta property="og:url" content="https://tec3it-9693a.web.app">
+<meta property="og:image" content="https://tec3it-9693a.web.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#030a1c;--deep:#071330;--deep-2:#0a1a40;
+  --navy:#001848;
+  --signal:#f87000;--ember:#ff9a3d;
+  --threat:#ff4d5e;
+  --ice:#dfe8fb;--steel:#8a9cc0;--steel-2:#5f7299;
+  --blue:#3b7bff;
+  --line:rgba(150,180,240,.14);--line-2:rgba(150,180,240,.26);
+  --header-h:78px;
+  --display:"Archivo","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:16.5px;color:var(--ice);background:var(--abyss);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{font-family:var(--display);font-variation-settings:"wdth" 112;margin:0;line-height:1.08;letter-spacing:-.015em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+.skip{position:fixed;left:16px;top:-80px;z-index:300;background:#fff;color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* ambient background: fine survey grid, only near the top */
+.ambient{position:absolute;inset:0 0 auto 0;height:140vh;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(1000px 620px at 78% 18%,rgba(59,123,255,.16),transparent 62%),
+   radial-gradient(700px 480px at 70% 40%,rgba(248,112,0,.07),transparent 60%);}
+.ambient::after{content:"";position:absolute;inset:0;opacity:.6;
+  background-image:linear-gradient(rgba(150,180,240,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,240,.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+
+/* utility bar */
+.util{border-bottom:1px solid var(--line);font-size:13px;color:var(--steel);background:#020815}
+.util-row{display:flex;align-items:center;gap:22px;height:38px}
+.util-row span,.util-row a{display:inline-flex;align-items:center;gap:7px}
+.util-row svg{width:15px;height:15px;color:var(--ember)}
+.util-row a:hover{color:#fff}
+.util-row .push{margin-left:auto}
+/* header */
+.header{position:sticky;top:0;z-index:100;background:rgba(3,10,28,.7);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.header.scrolled{background:rgba(3,10,28,.92);border-bottom-color:var(--line)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--signal),var(--ember))}
+.nav{height:var(--header-h);display:flex;align-items:center;gap:18px}
+.brand{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:6px 12px;flex:none}
+.brand img{height:40px;width:auto}
+.links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.links a{padding:8px 11px;border-radius:8px;color:#c3cfe6;font-size:14.5px;font-weight:500;white-space:nowrap;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(150,180,240,.08)}
+.links a.active{color:#fff;box-shadow:inset 0 -2px 0 var(--signal);border-radius:0}
+.links .m-cta{display:none}
+.nav-actions{display:flex;align-items:center;gap:10px;flex:none}
+.lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line-2)}
+.lang button{border:0;background:transparent;color:var(--steel);font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--ice);color:var(--abyss)}
+.lang button:hover:not([aria-pressed="true"]){color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;text-align:center}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{background:var(--signal);color:#160800}
+.btn-primary:hover{background:var(--ember);box-shadow:0 10px 34px rgba(248,112,0,.35)}
+.btn-ghost{border-color:var(--line-2);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:rgba(223,232,251,.5);background:rgba(150,180,240,.06)}
+.btn-sm{padding:9px 15px;font-size:14px;border-radius:8px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line-2);background:transparent;cursor:pointer;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:19px;height:2px;background:#fff;border-radius:2px;position:relative;transition:.25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative}
+.slides{display:grid}
+.slide{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:calc(100vh - var(--header-h) - 38px);padding:clamp(36px,5vw,72px) 0 clamp(48px,6vw,80px);
+  opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.slide.img{isolation:isolate;overflow:hidden}
+.slide .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.16);transition:transform 0s linear .9s}
+.slide.on .bg{transform:scale(1.02);transition:transform 10s cubic-bezier(.2,.6,.3,1)}
+.slide.img::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,10,28,.94) 0%,rgba(3,10,28,.72) 34%,rgba(3,10,28,.18) 66%,rgba(3,10,28,.05) 100%),linear-gradient(180deg,rgba(3,10,28,.5) 0%,transparent 25%,transparent 70%,rgba(3,10,28,.9) 100%)}
+.slide.img::before{content:"";position:absolute;top:0;bottom:0;left:-10%;width:2px;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(255,154,61,.9) 30%,rgba(130,200,255,.9) 70%,transparent);box-shadow:0 0 24px 6px rgba(255,154,61,.35)}
+.slide.img.on::before{animation:sweep 1.3s cubic-bezier(.6,0,.3,1) .15s 1}
+@keyframes sweep{0%{left:-2%;opacity:1}85%{opacity:1}100%{left:102%;opacity:0}}
+.slide-copy{max-width:640px}
+.slide-copy>*{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s ease}
+.slide.on .slide-copy>*{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.slide.on .slide-copy>*:nth-child(1){transition-delay:.35s}.slide.on .slide-copy>*:nth-child(2){transition-delay:.5s}
+.slide.on .slide-copy>*:nth-child(3){transition-delay:.68s}.slide.on .slide-copy>*:nth-child(4){transition-delay:.85s}
+.slide-copy .kick{display:inline-flex;align-items:center;gap:10px;color:#ffd7b5;font-weight:500;font-size:15px}
+.slide-copy .kick::before{content:"";width:26px;height:2px;background:var(--signal)}
+.slide-copy .ttl{display:block;margin:18px 0 18px;font-size:clamp(36px,5vw,68px);font-weight:800;font-variation-settings:"wdth" 120;letter-spacing:-.03em;line-height:1;color:#fff}
+.slide.on .slide-copy .ttl{clip-path:inset(0 0 0 0);transition:opacity .6s ease .45s,transform .9s cubic-bezier(.2,.7,.2,1) .45s,clip-path 1.1s cubic-bezier(.6,0,.2,1) .45s}
+.slide-copy .ttl{clip-path:inset(0 100% 0 0)}
+.slide-copy p{font-size:clamp(17px,1.4vw,20px);color:#c8d3e8;max-width:32em}
+.slide-copy .btn{margin-top:30px}
+
+/* slider controls */
+.slider-ui{display:none!important;position:absolute;left:0;right:0;bottom:0;z-index:6;padding:0 0 26px}
+.ui-row{display:flex;align-items:flex-end;gap:24px}
+.segs{display:flex;gap:10px;flex:1}
+.seg{flex:1;max-width:190px;border:0;background:none;padding:10px 0 0;cursor:pointer;text-align:left;color:var(--steel);font-size:13px;font-weight:500}
+.seg .bar{display:block;height:3px;border-radius:3px;background:rgba(150,180,240,.22);overflow:hidden;margin-bottom:9px}
+.seg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--signal),var(--ember))}
+.seg.on{color:#fff}
+.seg.done .bar i{width:100%}
+.seg.on .bar i{animation:fillbar var(--dur,8s) linear forwards}
+.hold .seg.on .bar i{animation-play-state:paused}
+.static .seg.on .bar i{animation:none;width:100%}
+@keyframes fillbar{from{width:0}to{width:100%}}
+.seg:hover{color:#fff}
+.ui-btns{display:flex;gap:8px;flex:none}
+.ui-btns button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:rgba(3,10,28,.55);color:#fff;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.ui-btns button:hover{border-color:var(--ember);background:rgba(248,112,0,.15)}
+.ui-btns svg{width:18px;height:18px}
+
+/* small pause button for the slides */
+.sl-mini{position:absolute;left:0;right:0;bottom:18px;z-index:6;pointer-events:none}
+.sl-mini .wrap{display:flex}
+.sl-toggle{pointer-events:auto;position:relative;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:rgba(3,10,28,.6);color:#dfe8fb;cursor:pointer;display:grid;place-items:center;opacity:.75;transition:opacity .2s,background .2s}
+.sl-toggle:hover,.sl-toggle:focus-visible{opacity:1;background:rgba(248,112,0,.18)}
+.sl-toggle .ico{width:13px;height:13px}
+.sl-toggle .ring{position:absolute;inset:0;width:34px;height:34px;transform:rotate(-90deg)}
+.sl-toggle .ring circle{fill:none;stroke-width:2}
+.sl-toggle .ring .trk{stroke:rgba(150,180,240,.25)}
+.sl-toggle .ring .prg{stroke:var(--ember);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.sl-toggle.run .ring .prg{animation:ringfill var(--dur,8s) linear forwards}
+.sl-toggle.paused .ring .prg{animation-play-state:paused}
+@keyframes ringfill{to{stroke-dashoffset:0}}
+/* faded technology image behind the whole site */
+.sitebg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:url("assets/pcb.webp") center/cover no-repeat;opacity:.13;filter:saturate(.9)}
+.sitebg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0%,rgba(3,10,28,.55) 75%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid rgba(248,112,0,.4);background:rgba(248,112,0,.08);font-size:13.5px;color:#ffd7b5;font-weight:500}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ember);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,154,61,.6)}70%{box-shadow:0 0 0 9px rgba(255,154,61,0)}100%{box-shadow:0 0 0 0 rgba(255,154,61,0)}}
+.hero h1{margin:24px 0 22px;font-size:clamp(40px,5.6vw,78px);font-weight:800;font-variation-settings:"wdth" 122;letter-spacing:-.03em;line-height:.98}
+.hero h1 .l2{display:block;font-weight:400;font-variation-settings:"wdth" 100;color:var(--steel);letter-spacing:-.02em;margin-top:.08em}
+.lead{font-size:clamp(17px,1.35vw,19.5px);color:#c0cce3;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-aud{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line);color:var(--steel);font-size:14.5px;font-weight:500}
+.hero-aud li{display:flex;align-items:center;gap:9px}
+.hero-aud svg{width:18px;height:18px;color:var(--ember)}
+
+.perimeter{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:center}
+.perimeter canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;z-index:2;display:flex;align-items:center;gap:11px;padding:10px 14px 10px 10px;border-radius:12px;background:rgba(7,19,48,.78);border:1px solid var(--line-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;color:#d6e0f3;line-height:1.3}
+.hud .ci{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(248,112,0,.14);color:var(--ember);flex:none}
+.hud .ci svg{width:19px;height:19px}
+.hud b{display:block;font-family:var(--display);font-variation-settings:"wdth" 118;font-size:13px;color:#fff;letter-spacing:.01em}
+.hud.h1{top:8%;left:0}
+.hud.h2{top:44%;right:-2%}
+.hud.h3{bottom:9%;left:4%}
+.legend{position:absolute;bottom:0;right:0;display:flex;gap:16px;font-size:12.5px;color:var(--steel)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* circuit-board backdrop behind the hero */
+.hero{overflow:hidden;isolation:isolate}
+.circuit{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1.6s ease .1s}
+.circuit.ready{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+   linear-gradient(90deg,rgba(3,10,28,.9) 0%,rgba(3,10,28,.55) 38%,rgba(3,10,28,.05) 64%,rgba(3,10,28,0) 100%),
+   linear-gradient(180deg,rgba(3,10,28,.65) 0%,transparent 22%,transparent 78%,var(--abyss) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.hero h1 .scr{color:var(--ember)}
+
+/* beam of light running around a border */
+@property --beam{syntax:'<angle>';initial-value:0deg;inherits:false}
+.beam{position:relative}
+.beam::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--beam),transparent 0deg,transparent 270deg,rgba(255,154,61,.95) 330deg,rgba(130,170,255,.6) 350deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:beam 7s linear infinite}
+@keyframes beam{to{--beam:360deg}}
+
+/* HUD corner brackets */
+.hudframe{position:relative}
+.hudframe>.corners{position:absolute;inset:-6px;pointer-events:none;
+  background:
+   linear-gradient(var(--ember),var(--ember)) left top/16px 2px no-repeat,linear-gradient(var(--ember),var(--ember)) left top/2px 16px no-repeat,
+   linear-gradient(var(--ember),var(--ember)) right top/16px 2px no-repeat,linear-gradient(var(--ember),var(--ember)) right top/2px 16px no-repeat,
+   linear-gradient(var(--ember),var(--ember)) left bottom/16px 2px no-repeat,linear-gradient(var(--ember),var(--ember)) left bottom/2px 16px no-repeat,
+   linear-gradient(var(--ember),var(--ember)) right bottom/16px 2px no-repeat,linear-gradient(var(--ember),var(--ember)) right bottom/2px 16px no-repeat;opacity:.8}
+
+/* cursor spotlight that lights up the grid */
+.spot{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen;
+  background-image:linear-gradient(rgba(130,170,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(130,170,255,.16) 1px,transparent 1px);background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(220px 220px at var(--sx,50%) var(--sy,50%),#000 0%,transparent 70%);mask-image:radial-gradient(220px 220px at var(--sx,50%) var(--sy,50%),#000 0%,transparent 70%)}
+.spot.on{opacity:1}
+.lite .spot{mix-blend-mode:normal;background-image:linear-gradient(rgba(130,170,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(130,170,255,.2) 1px,transparent 1px);-webkit-mask-image:radial-gradient(170px 170px at var(--sx,50%) var(--sy,50%),#000 0%,transparent 70%);mask-image:radial-gradient(170px 170px at var(--sx,50%) var(--sy,50%),#000 0%,transparent 70%)}
+
+/* global threat map */
+.map-wrap{margin-top:40px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(3,10,28,.55)}
+.map-wrap canvas{display:block;width:100%;aspect-ratio:180/66}
+.map-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:10px;font-size:13px;color:var(--steel)}
+.map-cap .keys{display:flex;gap:16px;flex-wrap:wrap}
+.map-cap i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:13.5px;color:#c0cce3}
+.live{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;color:#ff8a95;font-weight:600}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--threat);animation:pulseR 1.6s infinite}
+@keyframes pulseR{0%{box-shadow:0 0 0 0 rgba(255,77,94,.6)}70%{box-shadow:0 0 0 8px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+
+/* lighter rendering on phones and tablets */
+.lite .beam::before{animation:none;background:linear-gradient(135deg,rgba(255,154,61,.55),transparent 30%,transparent 70%,rgba(130,170,255,.35))}
+.lite .header,.lite .hud,.lite .links{backdrop-filter:none;-webkit-backdrop-filter:none}
+.lite .header{background:rgba(3,10,28,.97)}
+.lite .hud{background:rgba(7,19,48,.94)}
+.lite .hero::after{display:none}
+.lite .ambient::after{-webkit-mask-image:none;mask-image:none;opacity:.35}
+.lite .node.core::after{animation:none;display:none}
+.lite .perimeter{will-change:auto}
+.lite .circuit,.lite .perimeter canvas,.lite #threatMap{transform:translateZ(0)}
+/* cookie consent */
+.consent{position:fixed;left:20px;bottom:20px;z-index:95;width:min(440px,calc(100vw - 40px));padding:18px 18px 16px;border-radius:14px;border:1px solid var(--line-2);background:rgba(7,19,48,.97);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:14.5px;color:#d6e0f3}
+.consent[hidden]{display:none}
+.ck-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.ck-row .linkish{font-size:13.5px;color:var(--steel)}
+.ck-actions{display:flex;gap:8px}
+@media (max-width:760px){.consent{left:12px;right:12px;bottom:12px;width:auto}body.ck-open .wa-float{display:none}}
+/* capability strip */
+.strip{border-block:1px solid var(--line);background:rgba(7,19,48,.5)}
+.strip-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip-item{display:flex;align-items:center;gap:13px;padding:22px 20px;font-weight:500;font-size:15px;color:#d6e0f3;border-left:1px solid var(--line)}
+.strip-item:first-child{border-left:0;padding-left:0}
+.strip-item svg{width:22px;height:22px;color:#82aaff;flex:none}
+
+/* section scaffold: label in the left gutter, content on the right */
+.sec{padding:clamp(76px,9vw,128px) 0}
+.sec-grid{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,4vw,64px)}
+.gutter{position:relative}
+.gutter .tag{white-space:nowrap;position:sticky;top:calc(var(--header-h) + 28px);display:flex;align-items:center;gap:10px;color:var(--steel);font-size:14.5px;font-weight:500}
+.gutter .tag::before{content:"";width:8px;height:8px;background:var(--signal);flex:none}
+.head h2{font-size:clamp(32px,3.9vw,52px);font-weight:700;max-width:18em}
+.head p{margin-top:18px;color:#aebbd6;font-size:18px;max-width:38em}
+.tint{background:linear-gradient(180deg,var(--deep),rgba(7,19,48,.35));border-block:1px solid var(--line)}
+
+/* about */
+.about-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:44px;align-items:start}
+.about-body .txt{color:#aebbd6}
+.check{margin-top:24px;display:grid;gap:12px}
+.check li{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:#e3eaf7}
+.check svg{width:21px;height:21px;flex:none;color:var(--ember);margin-top:2px}
+.cycle{border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,32px);background:rgba(7,19,48,.55)}
+.cycle h3{font-size:23px;font-weight:700}
+.cycle>p{color:#aebbd6;margin-top:10px}
+.cycle ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;counter-reset:c}
+.cycle li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.cycle li b{grid-row:span 2;font-family:var(--display);font-variation-settings:"wdth" 125;font-size:15px;color:var(--ember);min-width:4.6em}
+.cycle li span{color:#aebbd6;font-size:15px}
+
+/* featured firewall */
+.feature{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,60px);align-items:center;margin-top:48px;padding:clamp(26px,4vw,48px);border-radius:20px;border:1px solid rgba(248,112,0,.32);
+  background:radial-gradient(560px 300px at 100% 0%,rgba(248,112,0,.14),transparent 60%),linear-gradient(140deg,#0a1b42,#061230 70%)}
+.feature h3{font-size:clamp(26px,2.8vw,36px);font-weight:700}
+.feature p{color:#c0cce3;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);color:#d6e0f3}
+.flow{border-radius:14px;background:rgba(3,10,28,.7);border:1px solid var(--line);padding:16px}
+.flow-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--steel);margin-bottom:12px}
+.ok{display:inline-flex;align-items:center;gap:7px;color:#3ddc8c;font-weight:600}
+.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc8c;box-shadow:0 0 10px #3ddc8c}
+.node{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:#d6e0f3}
+.node svg{width:20px;height:20px;color:#82aaff;flex:none}
+.node.core{position:relative;overflow:hidden;border-color:rgba(248,112,0,.6);background:rgba(248,112,0,.1)}
+.node.core svg{color:var(--ember)}
+.node.core::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,154,61,.28),transparent);animation:scan 3.4s linear infinite}
+@keyframes scan{to{left:100%}}
+.link{height:16px;margin-left:24px;border-left:2px dashed rgba(248,112,0,.45)}
+
+/* solutions explorer */
+.explorer{display:grid;grid-template-columns:330px 1fr;gap:0;margin-top:40px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(3,10,28,.5)}
+.tablist{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:12px;padding:15px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;color:#b8c5de;font-weight:500;font-size:15px;transition:background .2s,color .2s;position:relative}
+.tab:last-child{border-bottom:0}
+.tab svg{width:20px;height:20px;flex:none;color:var(--steel)}
+.tab:hover{background:rgba(150,180,240,.05);color:#fff}
+.tab[aria-selected="true"]{background:linear-gradient(90deg,rgba(248,112,0,.14),transparent);color:#fff}
+.tab[aria-selected="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--signal)}
+.tab[aria-selected="true"] svg{color:var(--ember)}
+.panel{padding:clamp(26px,3.4vw,48px);display:none;position:relative}
+.panel.on{display:block;animation:panelIn .35s ease}
+@keyframes panelIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.panel .wm{position:absolute;right:-30px;bottom:-40px;width:280px;height:280px;color:#82aaff;opacity:.06;pointer-events:none}
+.panel .big{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:rgba(248,112,0,.12);border:1px solid rgba(248,112,0,.35);color:var(--ember)}
+.panel .big svg{width:32px;height:32px}
+.panel h3{font-size:clamp(26px,2.6vw,34px);font-weight:700;margin-top:22px}
+.panel>p{color:#aebbd6;font-size:18px;margin-top:10px;max-width:32em}
+.panel ul{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel li{padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(7,19,48,.6);font-size:15px;color:#d6e0f3}
+.panel .more{margin-top:28px}
+
+/* security rings */
+.rings-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.rings{width:100%;max-width:470px;justify-self:center}
+.rings circle.r{fill:rgba(59,123,255,.035);stroke:rgba(150,180,240,.28);stroke-width:1.2;transition:fill .3s,stroke .3s,stroke-width .3s}
+.rings circle.r.hot{stroke:var(--ember);stroke-width:3;filter:drop-shadow(0 0 6px rgba(248,112,0,.7))}
+.rings text{font-family:var(--display);font-variation-settings:"wdth" 120;font-size:12px;fill:var(--steel);transition:fill .3s}
+.rings text.hot{fill:#ffd7b5}
+.rings .core-t{font-size:14px;fill:#fff;font-weight:700}
+.layers{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:38px 1fr;gap:2px 10px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.layer .n{grid-row:span 2;font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:700;color:var(--steel-2);font-size:15px;padding-top:2px}
+.layer b{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:17px;color:#fff}
+.layer span{color:#aebbd6;font-size:15px}
+.layer.hot{border-color:rgba(248,112,0,.55);background:rgba(248,112,0,.07)}
+.layer.hot .n{color:var(--ember)}
+
+/* sectors */
+.sectors{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sector{padding:clamp(26px,3.4vw,46px);display:flex;flex-direction:column}
+.sector.gov{background:radial-gradient(520px 260px at 0% 0%,rgba(59,123,255,.2),transparent 65%)}
+.sector.corp{border-left:1px solid var(--line);background:radial-gradient(520px 260px at 100% 0%,rgba(248,112,0,.13),transparent 65%)}
+.sector .ico{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--ember)}
+.sector .ico svg{width:26px;height:26px}
+.sector h3{font-size:clamp(23px,2.3vw,30px);font-weight:700;margin-top:20px}
+.sector>p{color:#aebbd6;margin-top:12px}
+.sector ul{margin:24px 0 28px;display:grid;gap:12px}
+.sector li{display:flex;gap:12px;align-items:flex-start;color:#dbe4f4;font-size:15.5px}
+.sector li svg{width:20px;height:20px;flex:none;color:var(--ember);margin-top:3px}
+.sector .btn{margin-top:auto;align-self:flex-start}
+
+/* method timeline */
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px;position:relative}
+.method::before{content:"";position:absolute;top:27px;left:0;right:0;height:2px;background:var(--line-2)}
+.method::after{content:"";position:absolute;top:27px;left:0;height:2px;width:calc(var(--prog,0) * 100%);background:linear-gradient(90deg,var(--signal),var(--ember));transition:width .2s linear}
+.step .num{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:700;font-size:17px;background:var(--abyss);border:2px solid var(--line-2);color:#fff;transition:border-color .3s,background .3s}
+.step.done .num{border-color:var(--signal);background:#1a0e04}
+.step small{display:block;margin-top:20px;color:var(--steel);font-size:13.5px;font-weight:500}
+.step h3{font-size:21px;font-weight:700;margin-top:4px}
+.step p{color:#aebbd6;font-size:15.5px;margin-top:8px}
+
+/* cta */
+.cta{padding:0 0 clamp(76px,9vw,120px)}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;border-radius:20px;padding:clamp(30px,4vw,54px);background:var(--signal);color:#160800;position:relative;overflow:hidden}
+.cta-inner::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(22,8,0,.18);box-shadow:0 0 0 60px rgba(22,8,0,.05),0 0 0 120px rgba(22,8,0,.035)}
+.cta-inner>*{position:relative}
+.cta-inner h2{font-size:clamp(26px,3vw,40px);font-weight:800;max-width:17em}
+.cta-inner p{font-size:17.5px;margin-top:10px;color:#3a1a02;max-width:34em}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+.btn-dark{background:var(--abyss);color:#fff}
+.btn-dark:hover{background:var(--navy)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{box-shadow:0 10px 30px rgba(22,8,0,.25)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(22px,3.4vw,44px);margin-top:44px;align-items:start}
+.info{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);background:rgba(7,19,48,.55)}
+.info h3{font-size:23px;font-weight:700}
+.info>p{color:#aebbd6;margin-top:10px}
+.lines{margin-top:20px}
+.cl{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.cl .ci{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(248,112,0,.12);color:var(--ember)}
+.cl .ci svg{width:20px;height:20px}
+.cl b{display:block;font-size:13px;color:var(--steel);font-weight:500}
+.cl span,.cl a{color:#e6edf8;font-weight:500;overflow-wrap:anywhere}
+.cl a:hover{color:var(--ember);text-decoration:underline}
+.wa-btn{margin-top:20px;width:100%;background:#1fa855;color:#fff}
+.wa-btn:hover{background:#188a45}
+.form{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);background:rgba(3,10,28,.5)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:500;color:#d6e0f3}
+input,select,textarea{width:100%;font:inherit;font-size:15.5px;color:#fff;background:rgba(7,19,48,.8);border:1px solid var(--line-2);border-radius:10px;padding:13px 14px;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#6e81a8}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 4px rgba(248,112,0,.18)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a9cc0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+select option{background:#0a1633;color:#fff}
+textarea{min-height:140px;resize:vertical}
+.form small{display:block;color:var(--steel);font-size:13px;margin:16px 0}
+.form .btn{width:100%}
+.form-status{margin-top:12px;font-size:14px;color:#9fe3bf;min-height:1.2em}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font-family:var(--display);font-variation-settings:"wdth" 108;font-weight:600;font-size:clamp(17px,1.6vw,20px);color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--ember);border-bottom:2px solid var(--ember);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq summary:hover{color:var(--ember)}
+.faq .ans{padding:0 4px 24px;color:#aebbd6;max-width:46em}
+
+/* privacy dialog */
+.policy{width:min(760px,94vw);max-height:86vh;padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--deep);color:var(--ice)}
+.policy::backdrop{background:rgba(2,6,18,.75);backdrop-filter:blur(4px)}
+.policy .pol-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px;background:var(--deep);border-bottom:1px solid var(--line)}
+.policy h2{font-size:24px;font-weight:700}
+.policy .x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-size:22px;line-height:1;color:#fff}
+.policy .x:hover{border-color:var(--ember)}
+.policy .pol-body{padding:8px 26px 28px;color:#c0cce3;font-size:15.5px}
+.policy h3{font-size:17px;font-weight:700;color:#fff;margin:22px 0 6px}
+.policy ul{list-style:disc;padding-left:20px;display:grid;gap:4px}
+.policy a{color:var(--ember);text-decoration:underline}
+.policy .upd{margin-top:22px;color:var(--steel);font-size:13.5px}
+.linkish{background:none;border:0;padding:0;cursor:pointer;color:inherit;text-decoration:underline;font:inherit}
+.linkish:hover{color:#fff}
+html[lang="en"] [data-only="pt"]{display:none}
+html:not([lang="en"]) [data-only="en"]{display:none}
+.form-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .btn-wa{background:#1fa855;color:#fff}
+.form .btn-wa:hover{background:#188a45}
+@media (max-width:760px){.form-actions{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px}
+.foot-logo{display:inline-flex;background:#fff;border-radius:10px;padding:7px 13px}
+.foot-logo img{height:42px;width:auto}
+.foot p{color:var(--steel);font-size:14.5px;margin-top:16px;max-width:30em}
+.foot h4{font-size:15px;font-weight:700;color:#fff;margin:0 0 14px}
+.foot li{margin-bottom:9px}
+.foot li a{color:#b8c5de;font-size:14.5px}
+.foot li a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--steel);font-size:13.5px}
+.foot-bottom a:hover{color:#fff}
+
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1fa855;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px}
+
+/* one orchestrated entrance, in the hero only */
+.in-seq>*{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.in-seq>*:nth-child(2){animation-delay:.08s}.in-seq>*:nth-child(3){animation-delay:.16s}.in-seq>*:nth-child(4){animation-delay:.24s}.in-seq>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+.perimeter{opacity:0;animation:fade 1.4s .2s ease forwards}
+@keyframes fade{to{opacity:1}}
+
+/* responsive */
+@media (max-width:1120px){
+  .links{position:fixed;top:var(--header-h);left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:2px;padding:14px 4% 22px;background:rgba(3,10,28,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s;max-height:calc(100vh - var(--header-h));overflow:auto}
+  .links.open{transform:none;opacity:1;visibility:visible}
+  .links a{font-size:17px;padding:13px 14px}
+  .links a.active{box-shadow:none;background:rgba(248,112,0,.12);border-radius:8px}
+  .links .m-cta{display:flex;margin-top:10px}
+  .nav-cta{display:none}
+  .menu-btn{display:grid}
+  .nav-actions{margin-left:auto}
+  .hero{min-height:0}
+  .hero-grid{grid-template-columns:1fr}
+  .perimeter{max-width:560px}
+  .sec-grid{grid-template-columns:1fr;gap:18px}
+  .gutter .tag{position:static}
+  .feature,.about-body,.rings-wrap,.contact-grid{grid-template-columns:1fr}
+  .explorer{grid-template-columns:1fr}
+  .tablist{display:grid;grid-template-columns:repeat(3,1fr);border-right:0;border-bottom:1px solid var(--line)}
+  .tab{border-right:1px solid var(--line);font-size:14px;padding:13px 12px}
+  .tab[aria-selected="true"]::before{top:auto;right:0;width:auto;height:3px}
+  .method{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .method::before,.method::after{display:none}
+  .strip-row{grid-template-columns:repeat(2,1fr)}
+  .strip-item:nth-child(3){border-left:0;padding-left:0}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  :root{--header-h:70px}
+  .slide{min-height:0;padding:34px 0 48px;align-items:flex-start}
+  .slide.img{min-height:calc(100svh - var(--header-h));align-items:center}
+  .slide.img::after{background:linear-gradient(180deg,rgba(3,10,28,.55) 0%,rgba(3,10,28,.78) 45%,rgba(3,10,28,.92) 100%)}
+  .seg .lbl{display:none}
+  .seg{padding-top:0}
+  .ui-btns button{width:38px;height:38px}
+  .util{display:none}
+  body{font-size:16px}
+  .brand img{height:34px}
+  .hud{font-size:12.5px;padding:8px 11px 8px 8px}
+  .hud .ci{width:28px;height:28px}
+  .hud.h2{right:0}
+  .legend{left:0;bottom:-8px;justify-content:center}
+  .map-wrap{padding:14px 12px 12px}
+  .map-head{font-size:12.5px}
+  .perimeter{margin-bottom:14px}
+  .tablist{grid-template-columns:repeat(2,1fr)}
+  .tab:nth-child(9){grid-column:1/-1}
+  .panel ul{grid-template-columns:1fr}
+  .sectors{grid-template-columns:1fr}
+  .sector.corp{border-left:0;border-top:1px solid var(--line)}
+  .method{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .cta-inner{flex-direction:column;align-items:flex-start}
+  .foot{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%}
+  .strip-row{grid-template-columns:1fr 1fr}
+  .strip-item{padding:16px 10px;font-size:14px;border-left:0}
+  .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+}
+@media (max-width:400px){.lang button{padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"TEC3IT","legalName":"TEC3IT Tecnologia e Consultoria Ltda.","url":"https://tec3it-9693a.web.app","logo":"https://tec3it-9693a.web.app/og-image.png","email":"comercial@tec3it.com.br","telephone":"+55-21-99333-0234",
+"address":{"@type":"PostalAddress","streetAddress":"Rua Doutor Celso Dias Gomes, 196","addressLocality":"Niterói","addressRegion":"RJ","addressCountry":"BR"},
+"areaServed":["BR","Worldwide"],"knowsLanguage":["pt-BR","en"],
+"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+55-21-99333-0234","email":"comercial@tec3it.com.br","availableLanguage":["Portuguese","English"]}}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+<div class="sitebg" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="util">
+  <div class="wrap util-row">
+    <span><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="util.loc">Niterói/RJ, atendendo Brasil e exterior</span></span>
+    <a class="push" href="mailto:comercial@tec3it.com.br"><svg aria-hidden="true"><use href="#i-mail"/></svg>comercial@tec3it.com.br</a>
+    <a href="https://wa.me/5521993330234" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>+55 (21) 99333-0234</a>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-firewall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="M12 7.3v4.2M12 11.5 6.4 16M12 11.5l5.6 4.5"/></symbol>
+<symbol id="i-connect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a5.7 5.7 0 0 1 8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M2 9.5a14.5 14.5 0 0 1 20 0"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="6.5" rx="1.5"/><path d="M7 7.2h.01M7 16.8h.01M11 7.2h6M11 16.8h6"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5A4.5 4.5 0 0 1 6.6 9.6 6 6 0 0 1 18.2 11a3.8 3.8 0 0 1-.7 7.5H7Z"/></symbol>
+<symbol id="i-soc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M6.5 11l2.5-2.5 2.5 3 3-4 3 2.5"/></symbol>
+<symbol id="i-iot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5l-3 14"/></symbol>
+<symbol id="i-consult" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M4 20h16M6 10v7M10 10v7M14 10v7M18 10v7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9S14.6 18.3 12 21c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2" stroke-width="1.6" opacity=".45"/><path d="m8 12.3 2.6 2.6L16 9.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h-2A1.6 1.6 0 0 0 3 5.2C3 13.9 10.1 21 18.8 21a1.6 1.6 0 0 0 1.7-1.6v-2l-4.3-1.6-1.8 2a14 14 0 0 1-6.2-6.2l2-1.8L6.6 3.5Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+</defs></svg>
+
+<header class="header" id="topo">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="TEC3IT – Início" data-i18n-aria="brandAria"><img src="assets/logo.webp" width="720" height="225" alt="TEC3IT – Tecnologia e Consultoria"></a>
+    <nav class="links" id="navlinks" aria-label="Navegação principal" data-i18n-aria="navAria">
+      <a href="#inicio" data-i18n="nav.home">Início</a>
+      <a href="#empresa" data-i18n="nav.about">A empresa</a>
+      <a href="#solucoes" data-i18n="nav.solutions">Soluções</a>
+      <a href="#seguranca" data-i18n="nav.security">Cibersegurança</a>
+      <a href="#setores" data-i18n="nav.sectors">Governo e Empresas</a>
+      <a href="#metodo" data-i18n="nav.method">Como atuamos</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+      <a class="btn btn-primary btn-sm m-cta" href="#contato" data-i18n="nav.cta">Fale com um especialista</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" aria-label="Português">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm nav-cta" href="#contato" data-i18n="nav.cta">Fale com um especialista</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu" data-i18n-aria="menuOpen"><span></span></button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques da TEC3IT" data-i18n-aria="sl.aria">
+  <canvas class="circuit" id="circuit" aria-hidden="true"></canvas>
+  <div class="slides" id="slides">
+  <div class="slide on" role="group" aria-roledescription="slide">
+  <div class="wrap hero-grid">
+    <div class="hero-copy in-seq">
+      <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">Cibersegurança • Firewall de alta capacidade • Tecnologia</span></span>
+      <h1><span data-i18n="hero.t1">Tecnologia que conecta.</span><span class="l2" data-i18n="hero.t2">Segurança que impulsiona.</span></h1>
+      <p class="lead" data-i18n="hero.lead">A TEC3IT integra soluções de cibersegurança, firewalls de alta capacidade, conectividade e infraestrutura de TI para proteger, simplificar e preparar operações de empresas e órgãos públicos para os desafios do futuro.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#solucoes" data-i18n="hero.cta1">Conheça nossas soluções</a>
+        <a class="btn btn-ghost" href="#contato" data-i18n="hero.cta2">Converse com a TEC3IT</a>
+      </div>
+      <ul class="hero-aud">
+        <li><svg aria-hidden="true"><use href="#i-building"/></svg><span data-i18n="hero.a1">Empresas</span></li>
+        <li><svg aria-hidden="true"><use href="#i-gov"/></svg><span data-i18n="hero.a2">Governo e setor público</span></li>
+        <li><svg aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="hero.a3">Mercado nacional e internacional</span></li>
+      </ul>
+    </div>
+    <div class="perimeter" id="perimeter">
+      <canvas id="perimeterCanvas" role="img" aria-label="Ilustração: uma rede protegida por um anel de firewall que deixa passar o tráfego legítimo e bloqueia ameaças" data-i18n-aria="canvasAria"></canvas>
+      <div class="hud h1"><span class="ci"><svg aria-hidden="true"><use href="#i-firewall"/></svg></span><div><b>Firewall</b><span data-i18n="hero.c1">Proteção de alta capacidade</span></div></div>
+      <div class="hud h2"><span class="ci"><svg aria-hidden="true"><use href="#i-connect"/></svg></span><div><b>Connect</b><span data-i18n="hero.c3">Conectividade inteligente</span></div></div>
+      <div class="hud h3"><span class="ci"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Protect</b><span data-i18n="hero.c2">Segurança integrada</span></div></div>
+      <div class="legend" aria-hidden="true"><span><i style="background:#ff9a3d"></i><span data-i18n="hero.lg1">Tráfego liberado</span></span><span><i style="background:#ff4d5e"></i><span data-i18n="hero.lg2">Ameaça bloqueada</span></span></div>
+    </div>
+  </div>
+  </div>
+  <div class="slide img" role="group" aria-roledescription="slide">
+    <div class="bg" style="background-image:url('assets/pcb.webp')"></div>
+    <div class="wrap"><div class="slide-copy">
+      <span class="kick" data-i18n="s2.t">Cibersegurança</span>
+      <h2 class="ttl" data-i18n="fw.title">Cibersegurança com firewalls de alta capacidade</h2>
+      <p data-i18n="sl2.p">Proteção de perímetro dimensionada para ambientes de alto tráfego e operações críticas, com inspeção avançada, segmentação e acesso seguro.</p>
+      <a class="btn btn-primary" href="#solucoes" data-tab="s2" data-i18n="sl.cta">Conheça a solução</a>
+    </div></div>
+  </div>
+  <div class="slide img" role="group" aria-roledescription="slide">
+    <div class="bg" style="background-image:url('assets/datacenter.webp')"></div>
+    <div class="wrap"><div class="slide-copy">
+      <span class="kick" data-i18n="strip.3">Infraestrutura de TI</span>
+      <h2 class="ttl" data-i18n="s5.t">Data center e continuidade</h2>
+      <p data-i18n="s5.p">Recursos para disponibilidade, resiliência e proteção da operação.</p>
+      <a class="btn btn-primary" href="#solucoes" data-tab="s5" data-i18n="sl.cta">Conheça a solução</a>
+    </div></div>
+  </div>
+  <div class="slide img" role="group" aria-roledescription="slide">
+    <div class="bg" style="background-image:url('assets/fiber.webp')"></div>
+    <div class="wrap"><div class="slide-copy">
+      <span class="kick" data-i18n="strip.2">Conectividade corporativa</span>
+      <h2 class="ttl" data-i18n="s1.t">Telecomunicações e conectividade</h2>
+      <p data-i18n="s1.p">Conexões confiáveis para manter equipes, unidades e sistemas integrados.</p>
+      <a class="btn btn-primary" href="#solucoes" data-tab="s1" data-i18n="sl.cta">Conheça a solução</a>
+    </div></div>
+  </div>
+  <div class="slide img" role="group" aria-roledescription="slide">
+    <div class="bg" style="background-image:url('assets/planet.webp')"></div>
+    <div class="wrap"><div class="slide-copy">
+      <span class="kick" data-i18n="set.kicker">Para quem atuamos</span>
+      <h2 class="ttl" data-i18n="set.title">Governo e empresas, no Brasil e no exterior</h2>
+      <p data-i18n="set.sub">Soluções de segurança e tecnologia adaptadas às exigências de cada setor, com atendimento em português e inglês.</p>
+      <a class="btn btn-primary" href="#contato" data-i18n="hero.cta2">Converse com a TEC3IT</a>
+    </div></div>
+  </div>
+  </div>
+  <div class="slider-ui">
+    <div class="wrap ui-row">
+      <div class="segs" role="tablist" aria-label="Escolher destaque" data-i18n-aria="sl.pick">
+        <button type="button" class="seg on" role="tab" aria-selected="true"><span class="bar"><i></i></span><span class="lbl">TEC3IT</span></button>
+        <button type="button" class="seg" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="lbl">Firewall</span></button>
+        <button type="button" class="seg" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="lbl">Data center</span></button>
+        <button type="button" class="seg" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="lbl" data-i18n="sl.l4">Conectividade</span></button>
+        <button type="button" class="seg" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="lbl" data-i18n="sl.l5">Brasil e mundo</span></button>
+      </div>
+      <div class="ui-btns">
+        <button type="button" id="slPrev" aria-label="Destaque anterior" data-i18n-aria="sl.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" id="slPause" aria-label="Pausar destaques" data-i18n-aria="sl.pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button>
+        <button type="button" id="slNext" aria-label="Próximo destaque" data-i18n-aria="sl.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="sl-mini"><div class="wrap">
+    <button type="button" class="sl-toggle" id="slToggle" aria-label="Pausar destaques" data-i18n-aria="sl.pause">
+      <svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle class="trk" cx="17" cy="17" r="15.9" pathLength="100"/><circle class="prg" cx="17" cy="17" r="15.9" pathLength="100"/></svg>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+    </button>
+  </div></div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-row">
+    <div class="strip-item"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="strip.1">Segurança digital</span></div>
+    <div class="strip-item"><svg aria-hidden="true"><use href="#i-connect"/></svg><span data-i18n="strip.2">Conectividade corporativa</span></div>
+    <div class="strip-item"><svg aria-hidden="true"><use href="#i-server"/></svg><span data-i18n="strip.3">Infraestrutura de TI</span></div>
+    <div class="strip-item"><svg aria-hidden="true"><use href="#i-consult"/></svg><span data-i18n="strip.4">Consultoria especializada</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="empresa">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="about.kicker">Quem somos</div></div>
+    <div>
+      <div class="head">
+        <h2 data-i18n="about.title">Um parceiro de tecnologia, do planejamento à operação.</h2>
+        <p data-i18n="about.p1">A TEC3IT Tecnologia e Consultoria Ltda. nasce com o propósito de aproximar empresas e órgãos públicos das soluções tecnológicas certas, combinando visão de negócio, conhecimento técnico e parceiros especializados.</p>
+      </div>
+      <div class="about-body">
+        <div>
+          <p class="txt" data-i18n="about.p2">Atuamos de forma consultiva: entendemos o cenário, identificamos necessidades e estruturamos projetos sob medida, buscando eficiência operacional, continuidade dos serviços e melhor aproveitamento dos investimentos em tecnologia.</p>
+          <ul class="check">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.c1">Atendimento consultivo e próximo</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.c2">Projetos dimensionados para cada realidade</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.c3">Integração de diferentes tecnologias e fornecedores</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.c4">Foco em segurança, disponibilidade e resultado</span></li>
+          </ul>
+        </div>
+        <div class="cycle">
+          <h3 data-i18n="about.pt">Tecnologia integrada. Visão completa.</h3>
+          <p data-i18n="about.pp">Mais do que fornecer soluções isoladas, conectamos pessoas, infraestrutura e tecnologias para apoiar a evolução do negócio.</p>
+          <ol>
+            <li><b data-i18n="about.p01">01 / Entender</b><span data-i18n="about.p01d">Diagnóstico e necessidades</span></li>
+            <li><b data-i18n="about.p02">02 / Planejar</b><span data-i18n="about.p02d">Arquitetura e estratégia</span></li>
+            <li><b data-i18n="about.p03">03 / Integrar</b><span data-i18n="about.p03d">Implantação coordenada</span></li>
+            <li><b data-i18n="about.p04">04 / Evoluir</b><span data-i18n="about.p04d">Suporte e melhoria contínua</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sec tint" id="solucoes">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="sol.kicker">Nosso portfólio</div></div>
+    <div>
+      <div class="head">
+        <h2 data-i18n="sol.title">Soluções para toda a jornada tecnológica</h2>
+        <p data-i18n="sol.sub">Um portfólio integrado, com a cibersegurança no centro, para organizações que precisam proteger, conectar, modernizar e manter suas operações funcionando.</p>
+      </div>
+
+      <div class="feature beam">
+        <div>
+          <h3 data-i18n="fw.title">Cibersegurança com firewalls de alta capacidade</h3>
+          <p data-i18n="fw.text">Proteção de perímetro dimensionada para ambientes de alto tráfego e operações críticas. Estruturamos soluções de firewall de nova geração (NGFW) com inspeção avançada, segmentação e acesso seguro, integradas à estratégia de segurança de cada organização.</p>
+          <div class="tags">
+            <span>Next-Generation Firewall</span>
+            <span data-i18n="fw.t2">Alta capacidade</span>
+            <span data-i18n="fw.t3">Segurança de perímetro</span>
+            <span data-i18n="fw.t4">Segmentação</span>
+            <span data-i18n="fw.t5">Acesso seguro</span>
+          </div>
+        </div>
+        <div class="flow hudframe" aria-hidden="true"><span class="corners"></span>
+          <div class="flow-title"><span data-i18n="fw.d0">Arquitetura de proteção</span><span class="ok">online</span></div>
+          <div class="node"><svg><use href="#i-globe"/></svg><span data-i18n="fw.d1">Internet / WAN</span></div>
+          <div class="link"></div>
+          <div class="node core"><svg><use href="#i-firewall"/></svg><span data-i18n="fw.d2">Firewall de alta capacidade (NGFW)</span></div>
+          <div class="link"></div>
+          <div class="node"><svg><use href="#i-lock"/></svg><span data-i18n="fw.d3">Rede segmentada / acesso seguro</span></div>
+          <div class="link"></div>
+          <div class="node"><svg><use href="#i-server"/></svg><span data-i18n="fw.d4">Data center • Cloud • Usuários</span></div>
+        </div>
+      </div>
+
+      <div class="explorer beam">
+        <div class="tablist" role="tablist" aria-label="Soluções" data-i18n-aria="sol.listAria">
+          <button class="tab" role="tab" id="t-s2" aria-controls="p-s2" aria-selected="true"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="s2.t">Cibersegurança</span></button>
+          <button class="tab" role="tab" id="t-s8" aria-controls="p-s8" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-soc"/></svg><span data-i18n="s8.t">Serviços gerenciados e SOC</span></button>
+          <button class="tab" role="tab" id="t-s1" aria-controls="p-s1" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-connect"/></svg><span data-i18n="s1.t">Telecomunicações e conectividade</span></button>
+          <button class="tab" role="tab" id="t-s3" aria-controls="p-s3" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-network"/></svg><span data-i18n="s3.t">Infraestrutura e redes</span></button>
+          <button class="tab" role="tab" id="t-s4" aria-controls="p-s4" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-cloud"/></svg><span data-i18n="s4.t">Cloud e Microsoft</span></button>
+          <button class="tab" role="tab" id="t-s5" aria-controls="p-s5" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-server"/></svg><span data-i18n="s5.t">Data center e continuidade</span></button>
+          <button class="tab" role="tab" id="t-s6" aria-controls="p-s6" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-iot"/></svg><span data-i18n="s6.t">IoT e monitoramento inteligente</span></button>
+          <button class="tab" role="tab" id="t-s7" aria-controls="p-s7" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="s7.t">Software e automação</span></button>
+          <button class="tab" role="tab" id="t-s9" aria-controls="p-s9" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-consult"/></svg><span data-i18n="s9.t">Consultoria e projetos</span></button>
+        </div>
+        <div>
+          <article class="panel on" role="tabpanel" id="p-s2" aria-labelledby="t-s2"><svg class="wm" aria-hidden="true"><use href="#i-shield"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3 data-i18n="s2.t">Cibersegurança</h3><p data-i18n="s2.p">Proteção de ambientes, dados, identidades e operações críticas.</p><ul><li data-i18n="s2.l1">Firewalls de alta capacidade e segurança de perímetro</li><li data-i18n="s2.l2">Proteção de endpoints e e-mail</li><li data-i18n="s2.l3">Gestão de vulnerabilidades</li><li data-i18n="s2.l4">IAM, MFA e gestão de acessos</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s8" aria-labelledby="t-s8"><svg class="wm" aria-hidden="true"><use href="#i-soc"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-soc"/></svg></div><h3 data-i18n="s8.t">Serviços gerenciados e SOC</h3><p data-i18n="s8.p">Acompanhamento especializado para apoiar a operação e a segurança.</p><ul><li data-i18n="s8.l1">Monitoramento de ambientes</li><li data-i18n="s8.l2">Operação e gestão de segurança</li><li data-i18n="s8.l3">Suporte técnico especializado</li><li data-i18n="s8.l4">Gestão de incidentes e serviços</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s1" aria-labelledby="t-s1"><svg class="wm" aria-hidden="true"><use href="#i-connect"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-connect"/></svg></div><h3 data-i18n="s1.t">Telecomunicações e conectividade</h3><p data-i18n="s1.p">Conexões confiáveis para manter equipes, unidades e sistemas integrados.</p><ul><li data-i18n="s1.l1">Links dedicados e banda larga corporativa</li><li data-i18n="s1.l2">Redes WAN, LAN e SD-WAN</li><li data-i18n="s1.l3">Redundância e continuidade de conexão</li><li data-i18n="s1.l4">Interligação de unidades e última milha</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s3" aria-labelledby="t-s3"><svg class="wm" aria-hidden="true"><use href="#i-network"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-network"/></svg></div><h3 data-i18n="s3.t">Infraestrutura e redes</h3><p data-i18n="s3.p">Ambientes tecnológicos preparados para desempenho e crescimento.</p><ul><li data-i18n="s3.l1">Projetos e reestruturação de redes</li><li data-i18n="s3.l2">Cabeamento estruturado e Wi-Fi</li><li data-i18n="s3.l3">Switches, roteadores e servidores</li><li data-i18n="s3.l4">Instalação, manutenção e suporte</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s4" aria-labelledby="t-s4"><svg class="wm" aria-hidden="true"><use href="#i-cloud"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div><h3 data-i18n="s4.t">Cloud e Microsoft</h3><p data-i18n="s4.p">Modernização do ambiente de trabalho e colaboração.</p><ul><li data-i18n="s4.l1">Microsoft 365 e ferramentas de colaboração</li><li data-i18n="s4.l2">Serviços e infraestrutura em nuvem</li><li data-i18n="s4.l3">Migração e organização de ambientes</li><li data-i18n="s4.l4">Backup e recuperação de dados</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s5" aria-labelledby="t-s5"><svg class="wm" aria-hidden="true"><use href="#i-server"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-server"/></svg></div><h3 data-i18n="s5.t">Data center e continuidade</h3><p data-i18n="s5.p">Recursos para disponibilidade, resiliência e proteção da operação.</p><ul><li data-i18n="s5.l1">Servidores, storage e virtualização</li><li data-i18n="s5.l2">Nobreaks e energia protegida</li><li data-i18n="s5.l3">Backup, contingência e recuperação</li><li data-i18n="s5.l4">Monitoramento de infraestrutura</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s6" aria-labelledby="t-s6"><svg class="wm" aria-hidden="true"><use href="#i-iot"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-iot"/></svg></div><h3 data-i18n="s6.t">IoT e monitoramento inteligente</h3><p data-i18n="s6.p">Dados em tempo real para apoiar gestão, prevenção e tomada de decisão.</p><ul><li data-i18n="s6.l1">Sensores em pontos de conexão</li><li data-i18n="s6.l2">Monitoramento remoto e telemetria</li><li data-i18n="s6.l3">Alertas e gestão de riscos</li><li data-i18n="s6.l4">Integração de dispositivos e plataformas</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s7" aria-labelledby="t-s7"><svg class="wm" aria-hidden="true"><use href="#i-code"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-code"/></svg></div><h3 data-i18n="s7.t">Software e automação</h3><p data-i18n="s7.p">Tecnologia aplicada à simplificação de processos e serviços.</p><ul><li data-i18n="s7.l1">Desenvolvimento sob demanda</li><li data-i18n="s7.l2">Integração entre sistemas</li><li data-i18n="s7.l3">Automação de processos</li><li data-i18n="s7.l4">Soluções com inteligência artificial</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+          <article class="panel" role="tabpanel" id="p-s9" aria-labelledby="t-s9"><svg class="wm" aria-hidden="true"><use href="#i-consult"/></svg><div class="big"><svg aria-hidden="true"><use href="#i-consult"/></svg></div><h3 data-i18n="s9.t">Consultoria e projetos</h3><p data-i18n="s9.p">Planejamento técnico e orientação para decisões mais seguras.</p><ul><li data-i18n="s9.l1">Assessment e diagnóstico de TI</li><li data-i18n="s9.l2">Desenho de arquitetura e roadmap</li><li data-i18n="s9.l3">Especificação técnica e implantação</li><li data-i18n="s9.l4">Apoio a projetos e modernização</li></ul><a class="btn btn-ghost more" href="#contato" data-i18n="sol.ask">Falar sobre esta solução</a></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="sec" id="seguranca">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="sec.kicker">Proteção em todas as camadas</div></div>
+    <div>
+      <div class="head">
+        <h2 data-i18n="sec.title">Segurança digital como parte da estratégia do negócio.</h2>
+        <p data-i18n="sec.text">Uma abordagem integrada de cibersegurança ajuda a reduzir riscos, proteger informações e fortalecer a continuidade das operações. A TEC3IT estrutura projetos de acordo com o ambiente, a maturidade e as prioridades de cada organização.</p>
+      </div>
+      <div class="rings-wrap">
+        <svg class="rings" id="rings" viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="r" data-l="1" cx="200" cy="200" r="190"/>
+          <circle class="r" data-l="2" cx="200" cy="200" r="160"/>
+          <circle class="r" data-l="3" cx="200" cy="200" r="130"/>
+          <circle class="r" data-l="4" cx="200" cy="200" r="100"/>
+          <circle class="r" data-l="5" cx="200" cy="200" r="70"/>
+          <circle class="r" data-l="6" cx="200" cy="200" r="42"/>
+          <text data-l="1" x="200" y="26" text-anchor="middle">01</text>
+          <text data-l="2" x="200" y="56" text-anchor="middle">02</text>
+          <text data-l="3" x="200" y="86" text-anchor="middle">03</text>
+          <text data-l="4" x="200" y="116" text-anchor="middle">04</text>
+          <text data-l="5" x="200" y="146" text-anchor="middle">05</text>
+          <text data-l="6" x="200" y="174" text-anchor="middle">06</text>
+          <text class="core-t" x="200" y="205" text-anchor="middle" data-i18n="sec.core">Sua operação</text>
+        </svg>
+        <div class="layers" id="layers">
+          <button type="button" class="layer" data-l="1"><span class="n">01</span><b data-i18n="sec.l1">Proteção de rede</b><span data-i18n="sec.l1d">Firewall, segmentação e acesso seguro.</span></button>
+          <button type="button" class="layer" data-l="2"><span class="n">02</span><b data-i18n="sec.l2">Identidade e acesso</b><span data-i18n="sec.l2d">Controle de privilégios e autenticação.</span></button>
+          <button type="button" class="layer" data-l="3"><span class="n">03</span><b data-i18n="sec.l3">Detecção e resposta</b><span data-i18n="sec.l3d">Monitoramento e tratamento de incidentes.</span></button>
+          <button type="button" class="layer" data-l="4"><span class="n">04</span><b data-i18n="sec.l4">Risco e vulnerabilidade</b><span data-i18n="sec.l4d">Visibilidade para priorizar correções.</span></button>
+          <button type="button" class="layer" data-l="5"><span class="n">05</span><b data-i18n="sec.l5">Dados e continuidade</b><span data-i18n="sec.l5d">Backup, recuperação e resiliência.</span></button>
+          <button type="button" class="layer" data-l="6"><span class="n">06</span><b data-i18n="sec.l6">Conscientização</b><span data-i18n="sec.l6d">Apoio à cultura de segurança.</span></button>
+        </div>
+      </div>
+      <div style="margin-top:36px"><a class="btn btn-primary" href="#contato" data-i18n="sec.cta">Converse sobre segurança</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sec tint" id="setores">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="set.kicker">Para quem atuamos</div></div>
+    <div>
+      <div class="head">
+        <h2 data-i18n="set.title">Governo e empresas, no Brasil e no exterior</h2>
+        <p data-i18n="set.sub">Soluções de segurança e tecnologia adaptadas às exigências de cada setor, com atendimento em português e inglês.</p>
+      </div>
+      <div class="map-wrap hudframe"><span class="corners"></span>
+        <div class="map-head"><span data-i18n="map.title">Proteção sem fronteiras: Niterói para o mundo</span><span class="live" data-i18n="map.live">Ao vivo</span></div>
+        <canvas id="threatMap" role="img" aria-label="Mapa-múndi ilustrativo com conexões partindo de Niterói e ameaças sendo bloqueadas" data-i18n-aria="map.aria"></canvas>
+        <div class="map-cap"><span class="keys"><span><i style="background:#ff9a3d"></i><span data-i18n="map.k1">Conexão protegida</span></span><span><i style="background:#ff4d5e"></i><span data-i18n="map.k2">Ameaça bloqueada</span></span><span><i style="background:#82aaff"></i><span data-i18n="map.k3">Sede TEC3IT · Niterói/RJ</span></span></span><span data-i18n="map.note">Visualização ilustrativa</span></div>
+      </div>
+      <div class="sectors beam">
+        <article class="sector gov">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-gov"/></svg></div>
+          <h3 data-i18n="gov.t">Governo e setor público</h3>
+          <p data-i18n="gov.p">Serviços de segurança e soluções de tecnologia para órgãos públicos que precisam proteger dados, garantir a continuidade dos serviços ao cidadão e modernizar sua infraestrutura.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="gov.l1">Cibersegurança e firewalls de alta capacidade para redes governamentais</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="gov.l2">Especificações técnicas para apoiar processos de contratação e licitações</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="gov.l3">Projetos orientados a boas práticas de segurança da informação e à LGPD</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="gov.l4">Conectividade, infraestrutura e monitoramento para a operação pública</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="#contato" data-i18n="gov.cta">Fale sobre projetos públicos</a>
+        </article>
+        <article class="sector corp">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-building"/></svg></div>
+          <h3 data-i18n="corp.t">Empresas — mercado nacional e internacional</h3>
+          <p data-i18n="corp.p">Parceria tecnológica para empresas que precisam proteger dados, conectar unidades e escalar operações com segurança, no Brasil e no exterior.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="corp.l1">Proteção de ambientes corporativos, endpoints, e-mail e identidades</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="corp.l2">Interligação de unidades, SD-WAN e continuidade de conexão</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="corp.l3">Cloud, Microsoft 365, backup e recuperação</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="corp.l4">Atendimento consultivo em português e inglês</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="#contato" data-i18n="corp.cta">Fale sobre projetos corporativos</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec" id="metodo">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="met.kicker">Como trabalhamos</div></div>
+    <div>
+      <div class="head">
+        <h2 data-i18n="met.title">Uma jornada clara, com foco em resultados.</h2>
+        <p data-i18n="met.sub">Da primeira conversa à evolução do ambiente, cada etapa é conduzida com transparência e alinhamento.</p>
+      </div>
+      <div class="method" id="method">
+        <div class="step"><div class="num">01</div><small data-i18n="met.s">Etapa 01</small><h3 data-i18n="met.1">Entendimento</h3><p data-i18n="met.1d">Levantamos objetivos, contexto, necessidades e desafios da operação.</p></div>
+        <div class="step"><div class="num">02</div><small data-i18n="met.s2">Etapa 02</small><h3 data-i18n="met.2">Desenho da solução</h3><p data-i18n="met.2d">Definimos escopo, arquitetura, alternativas e prioridades do projeto.</p></div>
+        <div class="step"><div class="num">03</div><small data-i18n="met.s3">Etapa 03</small><h3 data-i18n="met.3">Implantação</h3><p data-i18n="met.3d">Coordenamos fornecedores, recursos e execução técnica conforme o escopo.</p></div>
+        <div class="step"><div class="num">04</div><small data-i18n="met.s4">Etapa 04</small><h3 data-i18n="met.4">Acompanhamento</h3><p data-i18n="met.4d">Apoiamos a operação e identificamos oportunidades de evolução.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec tint" id="duvidas">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="faq.kicker">Dúvidas frequentes</div></div>
+    <div>
+      <div class="head"><h2 data-i18n="faq.title">Antes da primeira conversa</h2></div>
+      <div class="faq">
+        <details><summary data-i18n="faq.q1">A TEC3IT atende fora de Niterói?</summary><p class="ans" data-i18n="faq.a1">Sim. A sede fica em Niterói/RJ, e o atendimento em outras regiões do Brasil e no exterior é feito sob consulta.</p></details>
+        <details><summary data-i18n="faq.q2">Vocês atendem órgãos públicos?</summary><p class="ans" data-i18n="faq.a2">Sim. Oferecemos serviços de segurança e soluções de tecnologia para o setor público, incluindo especificações técnicas para apoiar processos de contratação e licitações, com projetos orientados à LGPD.</p></details>
+        <details><summary data-i18n="faq.q3">O atendimento pode ser em inglês?</summary><p class="ans" data-i18n="faq.a3">Sim. Atendemos em português e em inglês, para empresas no Brasil e no exterior.</p></details>
+        <details><summary data-i18n="faq.q4">Vocês trabalham com um fabricante específico?</summary><p class="ans" data-i18n="faq.a4">Integramos diferentes tecnologias e fornecedores. A escolha é feita para cada projeto, de acordo com o ambiente, a maturidade e as prioridades da organização.</p></details>
+        <details><summary data-i18n="faq.q5">Como começa um projeto?</summary><p class="ans" data-i18n="faq.a5">Com uma conversa de entendimento: levantamos objetivos, contexto e desafios da operação. A partir daí, desenhamos a solução com escopo, arquitetura e prioridades.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div><h2 data-i18n="cta.t">Sua operação pronta para o próximo nível de segurança?</h2><p data-i18n="cta.p">Vamos conversar sobre os desafios e oportunidades da sua empresa ou órgão público.</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="#contato" data-i18n="cta.b">Solicite uma conversa</a>
+        <a class="btn btn-light" href="https://wa.me/5521993330234" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="sec" id="contato">
+  <div class="wrap sec-grid">
+    <div class="gutter"><div class="tag" data-i18n="ct.kicker">Fale com a TEC3IT</div></div>
+    <div>
+      <div class="head">
+        <h2 data-i18n="ct.title">Vamos construir a próxima solução juntos?</h2>
+        <p data-i18n="ct.sub">Conte um pouco sobre sua necessidade. Nossa equipe poderá entender o cenário e direcionar o melhor caminho.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info">
+          <h3 data-i18n="ct.info">Atendimento consultivo</h3>
+          <p data-i18n="ct.infop">Entre em contato para conversar sobre cibersegurança, firewalls, conectividade, infraestrutura, cloud ou projetos especiais.</p>
+          <div class="lines">
+            <div class="cl"><span class="ci"><svg aria-hidden="true"><use href="#i-building"/></svg></span><div><b data-i18n="ct.company">Empresa</b><span>TEC3IT Tecnologia e Consultoria Ltda.</span></div></div>
+            <div class="cl"><span class="ci"><svg aria-hidden="true"><use href="#i-user"/></svg></span><div><b>CEO</b><span>Antonio Abreu</span></div></div>
+            <div class="cl"><span class="ci"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><div><b data-i18n="ct.scope">Atuação</b><span data-i18n="ct.scopev">Empresas privadas e setor público</span></div></div>
+            <div class="cl"><span class="ci"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><b data-i18n="ct.loc">Localização</b><span data-i18n="ct.locv">Rua Doutor Celso Dias Gomes, 196 – Niterói/RJ | Atendimento sob consulta em outras regiões</span></div></div>
+            <div class="cl"><span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>E-mail</b><a href="mailto:comercial@tec3it.com.br">comercial@tec3it.com.br</a></div></div>
+            <div class="cl"><span class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div><b data-i18n="ct.phone">Celular / WhatsApp</b><a href="https://wa.me/5521993330234" target="_blank" rel="noopener">+55 (21) 99333-0234</a></div></div>
+          </div>
+          <a class="btn wa-btn" href="https://wa.me/5521993330234" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="ct.wa">Fale pelo WhatsApp</span></a>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="nome"><span data-i18n="f.name">Nome</span> *</label><input id="nome" name="nome" required autocomplete="name" placeholder="Seu nome" data-i18n-ph="f.namePh"></div>
+            <div class="field"><label for="empresa2" data-i18n="f.company">Empresa / Órgão</label><input id="empresa2" name="empresa" autocomplete="organization" placeholder="Nome da empresa ou órgão" data-i18n-ph="f.companyPh"></div>
+            <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="voce@empresa.com.br" data-i18n-ph="f.emailPh"></div>
+            <div class="field"><label for="telefone" data-i18n="f.phone">Telefone</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+            <div class="field full"><label for="assunto" data-i18n="f.subject">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option value="" data-i18n="f.o0">Selecione uma solução</option>
+                <option data-i18n="f.o1">Cibersegurança</option>
+                <option data-i18n="f.o2">Firewall de alta capacidade</option>
+                <option data-i18n="f.o3">Serviços gerenciados e SOC</option>
+                <option data-i18n="f.o4">Telecomunicações e conectividade</option>
+                <option data-i18n="f.o5">Infraestrutura e redes</option>
+                <option data-i18n="f.o6">Cloud e Microsoft</option>
+                <option data-i18n="f.o7">Data center e backup</option>
+                <option data-i18n="f.o8">IoT e monitoramento</option>
+                <option data-i18n="f.o9">Consultoria e projetos</option>
+                <option data-i18n="f.o10">Projetos para governo / setor público</option>
+                <option data-i18n="f.o11">Outro assunto</option>
+              </select></div>
+            <div class="field full"><label for="mensagem"><span data-i18n="f.msg">Como podemos ajudar?</span> *</label><textarea id="mensagem" name="mensagem" required placeholder="Descreva brevemente sua necessidade ou projeto." data-i18n-ph="f.msgPh"></textarea></div>
+          </div>
+          <small><span data-i18n="f.privacy2">Escolha como enviar: pelo seu aplicativo de e-mail ou pelo WhatsApp, com a mensagem já preenchida. Seus dados serão usados apenas para retorno sobre esta solicitação.</span> <button type="button" class="linkish" data-open-policy data-i18n="ft.policy">Política de privacidade</button></small>
+          <div class="form-actions"><button class="btn btn-primary" type="submit" data-i18n="f.send">Enviar por e-mail</button><button class="btn btn-wa" type="button" id="sendWa"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="f.sendWa">Enviar pelo WhatsApp</span></button></div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="foot-logo" href="#inicio" aria-label="TEC3IT – Início" data-i18n-aria="brandAria"><img src="assets/logo.webp" width="720" height="225" alt="TEC3IT – Tecnologia e Consultoria" loading="lazy"></a>
+        <p data-i18n="ft.desc">TEC3IT Tecnologia e Consultoria Ltda. Cibersegurança, firewalls de alta capacidade e soluções de tecnologia para empresas e governo.</p>
+      </div>
+      <div>
+        <h4 data-i18n="ft.nav">Navegação</h4>
+        <ul>
+          <li><a href="#empresa" data-i18n="nav.about">A empresa</a></li>
+          <li><a href="#solucoes" data-i18n="nav.solutions">Soluções</a></li>
+          <li><a href="#seguranca" data-i18n="nav.security">Cibersegurança</a></li>
+          <li><a href="#setores" data-i18n="nav.sectors">Governo e Empresas</a></li>
+          <li><a href="#metodo" data-i18n="nav.method">Como atuamos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.contact">Contato</h4>
+        <ul>
+          <li><a href="mailto:comercial@tec3it.com.br">comercial@tec3it.com.br</a></li>
+          <li><a href="https://wa.me/5521993330234" target="_blank" rel="noopener">+55 (21) 99333-0234 (WhatsApp)</a></li>
+          <li><a href="#contato" data-i18n="ft.addr">Rua Doutor Celso Dias Gomes, 196 – Niterói/RJ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> TEC3IT. <span data-i18n="ft.rights">Todos os direitos reservados.</span></span>
+      <span><button type="button" class="linkish" data-open-policy data-i18n="ft.policy">Política de privacidade</button> &nbsp;·&nbsp; <button type="button" class="linkish" id="ckPrefs" data-i18n="ck.prefs">Preferências de cookies</button></span>
+      <a href="#inicio" data-i18n="ft.top">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="policy" id="policy" aria-labelledby="polTitle">
+  <div class="pol-head"><h2 id="polTitle" data-i18n="ft.policy">Política de privacidade</h2><button type="button" class="x" id="polClose" aria-label="Fechar" data-i18n-aria="close">×</button></div>
+  <div class="pol-body" data-only="pt">
+    <h3>Quem é o responsável pelos dados</h3>
+    <p>TEC3IT Tecnologia e Consultoria Ltda., Rua Doutor Celso Dias Gomes, 196 – Niterói/RJ. Contato: <a href="mailto:comercial@tec3it.com.br">comercial@tec3it.com.br</a>.</p>
+    <h3>Quais dados coletamos</h3>
+    <p>O que você informa no formulário de contato: nome, empresa ou órgão, e-mail, telefone, assunto e mensagem. Se você permitir no aviso de cookies, também coletamos dados estatísticos de navegação, como páginas vistas, tipo de aparelho e região aproximada.</p>
+    <h3>Para que usamos</h3>
+    <p>Os dados do formulário servem para responder à sua solicitação e dar continuidade ao contato comercial que você iniciou (LGPD, art. 7º, V). Os dados estatísticos, coletados só com o seu consentimento (LGPD, art. 7º, I), servem para entender como o site é usado e melhorá-lo. Não vendemos seus dados.</p>
+    <h3>Como o envio funciona</h3>
+    <p>Este site não grava o formulário em servidor. Ao enviar, a mensagem é aberta no seu próprio aplicativo de e-mail ou no WhatsApp, e só é enviada quando você confirma.</p>
+    <h3>Por quanto tempo guardamos</h3>
+    <p>Pelo tempo necessário para atender à solicitação e cumprir obrigações legais.</p>
+    <h3>Seus direitos</h3>
+    <ul><li>Confirmar se tratamos seus dados e acessá-los</li><li>Corrigir dados incompletos ou desatualizados</li><li>Pedir a exclusão dos dados</li><li>Revogar o consentimento, quando for o caso</li></ul>
+    <p style="margin-top:8px">Para exercer qualquer um deles, escreva para <a href="mailto:comercial@tec3it.com.br">comercial@tec3it.com.br</a>.</p>
+    <h3>Cookies e serviços de terceiros</h3>
+    <p>Com a sua permissão, usamos o Google Analytics, por meio do Firebase (Google), para medir visitas de forma estatística. Esses cookies só são ativados se você clicar em “Aceitar” no aviso de cookies, e você pode mudar a escolha a qualquer momento em “Preferências de cookies”, no rodapé. Não usamos cookies de publicidade.</p><p style="margin-top:8px">Sem a sua permissão, o site guarda no navegador apenas o idioma e a sua escolha sobre cookies. O site é hospedado no Firebase Hosting e as fontes vêm do Google Fonts; ambos recebem o endereço IP do visitante para entregar os arquivos.</p>
+    <p class="upd">Última atualização: dezembro de 2026.</p>
+  </div>
+  <div class="pol-body" data-only="en">
+    <h3>Who is responsible for your data</h3>
+    <p>TEC3IT Tecnologia e Consultoria Ltda., Rua Doutor Celso Dias Gomes, 196 – Niterói/RJ, Brazil. Contact: <a href="mailto:comercial@tec3it.com.br">comercial@tec3it.com.br</a>.</p>
+    <h3>What data we collect</h3>
+    <p>What you enter in the contact form: name, company or organization, e-mail, phone, subject and message. If you allow it in the cookie notice, we also collect statistical browsing data, such as pages viewed, device type and approximate region.</p>
+    <h3>What we use it for</h3>
+    <p>Form data is used to answer your request and continue the business contact you started (Brazil's LGPD, art. 7, V). Statistical data, collected only with your consent (LGPD, art. 7, I), is used to understand how the site is used and improve it. We don't sell your data.</p>
+    <h3>How sending works</h3>
+    <p>This website does not store the form on a server. When you send it, the message opens in your own e-mail app or in WhatsApp, and it is only sent when you confirm.</p>
+    <h3>How long we keep it</h3>
+    <p>For as long as needed to handle your request and meet legal obligations.</p>
+    <h3>Your rights</h3>
+    <ul><li>Confirm whether we process your data and access it</li><li>Correct incomplete or outdated data</li><li>Request deletion of your data</li><li>Withdraw consent, where applicable</li></ul>
+    <p style="margin-top:8px">To exercise any of them, write to <a href="mailto:comercial@tec3it.com.br">comercial@tec3it.com.br</a>.</p>
+    <h3>Cookies and third-party services</h3>
+    <p>With your permission, we use Google Analytics, through Firebase (Google), to measure visits statistically. These cookies are only turned on if you click “Accept” in the cookie notice, and you can change your choice at any time under “Cookie preferences” in the footer. We don't use advertising cookies.</p><p style="margin-top:8px">Without your permission, the site only stores your language and your cookie choice in the browser. The site is hosted on Firebase Hosting and its fonts come from Google Fonts; both receive the visitor's IP address to deliver the files.</p>
+    <p class="upd">Last updated: December 2026.</p>
+  </div>
+</dialog>
+
+<div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
+  <p data-i18n="ck.text">Usamos cookies do Google Analytics para entender como o site é usado e melhorar sua experiência. Eles só são ativados se você aceitar.</p>
+  <div class="ck-row"><button type="button" class="linkish" data-open-policy data-i18n="ft.policy">Política de privacidade</button>
+    <span class="ck-actions"><button type="button" class="btn btn-ghost btn-sm" id="ckNo" data-i18n="ck.no">Recusar</button><button type="button" class="btn btn-primary btn-sm" id="ckYes" data-i18n="ck.yes">Aceitar</button></span></div>
+</div>
+
+<a class="wa-float" href="https://wa.me/5521993330234" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp" data-i18n-aria="waAria"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script>
+(function(){
+  var EN = {
+    "skip":"Skip to content","brandAria":"TEC3IT – Home","navAria":"Main navigation","menuOpen":"Open menu","menuClose":"Close menu","waAria":"Chat on WhatsApp",
+    "canvasAria":"Illustration: a network protected by a firewall ring that lets legitimate traffic through and blocks threats",
+    "nav.home":"Home","nav.about":"About us","nav.solutions":"Solutions","nav.security":"Cybersecurity","nav.sectors":"Government & Business","nav.method":"How we work","nav.contact":"Contact","nav.cta":"Talk to a specialist",
+    "hero.badge":"Cybersecurity • High-capacity firewall • Technology",
+    "hero.t1":"Technology that connects.","hero.t2":"Security that drives you forward.",
+    "hero.lead":"TEC3IT integrates cybersecurity, high-capacity firewalls, connectivity and IT infrastructure solutions to protect, simplify and prepare the operations of companies and public organizations for the challenges ahead.",
+    "hero.cta1":"Explore our solutions","hero.cta2":"Talk to TEC3IT",
+    "hero.a1":"Enterprises","hero.a2":"Government & public sector","hero.a3":"National and international markets",
+    "hero.c1":"High-capacity protection","hero.c3":"Smart connectivity","hero.c2":"Integrated security",
+    "hero.lg1":"Traffic allowed","hero.lg2":"Threat blocked",
+    "strip.1":"Digital security","strip.2":"Corporate connectivity","strip.3":"IT infrastructure","strip.4":"Specialized consulting",
+    "about.kicker":"About us","about.title":"A technology partner, from planning to operations.",
+    "about.p1":"TEC3IT Tecnologia e Consultoria Ltda. was created to bring companies and public organizations closer to the right technology solutions, combining business vision, technical expertise and specialized partners.",
+    "about.p2":"We work as consultants: we understand the scenario, identify needs and structure tailor-made projects, seeking operational efficiency, service continuity and better returns on technology investments.",
+    "about.c1":"Close, consultative service","about.c2":"Projects sized for each reality","about.c3":"Integration of different technologies and vendors","about.c4":"Focus on security, availability and results",
+    "about.pt":"Integrated technology. Complete vision.","about.pp":"More than delivering isolated solutions, we connect people, infrastructure and technologies to support business evolution.",
+    "about.p01":"01 / Understand","about.p01d":"Assessment and needs","about.p02":"02 / Plan","about.p02d":"Architecture and strategy","about.p03":"03 / Integrate","about.p03d":"Coordinated deployment","about.p04":"04 / Evolve","about.p04d":"Support and continuous improvement",
+    "sol.kicker":"Our portfolio","sol.title":"Solutions for the entire technology journey","sol.sub":"An integrated portfolio, with cybersecurity at its core, for organizations that need to protect, connect, modernize and keep their operations running.",
+    "sol.listAria":"Solutions","sol.ask":"Talk about this solution",
+    "fw.title":"Cybersecurity with high-capacity firewalls",
+    "fw.text":"Perimeter protection sized for high-traffic environments and critical operations. We design next-generation firewall (NGFW) solutions with advanced inspection, segmentation and secure access, integrated into each organization's security strategy.",
+    "fw.t2":"High capacity","fw.t3":"Perimeter security","fw.t4":"Segmentation","fw.t5":"Secure access",
+    "fw.d0":"Protection architecture","fw.d1":"Internet / WAN","fw.d2":"High-capacity firewall (NGFW)","fw.d3":"Segmented network / secure access","fw.d4":"Data center • Cloud • Users",
+    "s1.t":"Telecommunications & connectivity","s1.p":"Reliable connections to keep teams, sites and systems integrated.","s1.l1":"Dedicated links and corporate broadband","s1.l2":"WAN, LAN and SD-WAN networks","s1.l3":"Redundancy and connection continuity","s1.l4":"Site interconnection and last mile",
+    "s2.t":"Cybersecurity","s2.p":"Protection of environments, data, identities and critical operations.","s2.l1":"High-capacity firewalls and perimeter security","s2.l2":"Endpoint and e-mail protection","s2.l3":"Vulnerability management","s2.l4":"IAM, MFA and access management",
+    "s3.t":"Infrastructure & networks","s3.p":"Technology environments built for performance and growth.","s3.l1":"Network design and restructuring","s3.l2":"Structured cabling and Wi-Fi","s3.l3":"Switches, routers and servers","s3.l4":"Installation, maintenance and support",
+    "s4.t":"Cloud & Microsoft","s4.p":"Modernizing the workplace and collaboration.","s4.l1":"Microsoft 365 and collaboration tools","s4.l2":"Cloud services and infrastructure","s4.l3":"Migration and environment organization","s4.l4":"Backup and data recovery",
+    "s5.t":"Data center & continuity","s5.p":"Resources for availability, resilience and operational protection.","s5.l1":"Servers, storage and virtualization","s5.l2":"UPS and protected power","s5.l3":"Backup, contingency and recovery","s5.l4":"Infrastructure monitoring",
+    "s6.t":"IoT & smart monitoring","s6.p":"Real-time data to support management, prevention and decision-making.","s6.l1":"Sensors at connection points","s6.l2":"Remote monitoring and telemetry","s6.l3":"Alerts and risk management","s6.l4":"Device and platform integration",
+    "s7.t":"Software & automation","s7.p":"Technology applied to simplifying processes and services.","s7.l1":"Custom development","s7.l2":"System integration","s7.l3":"Process automation","s7.l4":"Artificial intelligence solutions",
+    "s8.t":"Managed services & SOC","s8.p":"Specialized monitoring to support operations and security.","s8.l1":"Environment monitoring","s8.l2":"Security operations and management","s8.l3":"Specialized technical support","s8.l4":"Incident and service management",
+    "s9.t":"Consulting & projects","s9.p":"Technical planning and guidance for safer decisions.","s9.l1":"IT assessment and diagnostics","s9.l2":"Architecture design and roadmap","s9.l3":"Technical specification and deployment","s9.l4":"Project and modernization support",
+    "sec.kicker":"Protection across every layer","sec.title":"Digital security as part of the business strategy.",
+    "sec.text":"An integrated cybersecurity approach helps reduce risks, protect information and strengthen operational continuity. TEC3IT structures projects according to each organization's environment, maturity and priorities.",
+    "sec.cta":"Talk about security","sec.core":"Your operation",
+    "sec.l1":"Network protection","sec.l1d":"Firewall, segmentation and secure access.","sec.l2":"Identity & access","sec.l2d":"Privilege control and authentication.","sec.l3":"Detection & response","sec.l3d":"Monitoring and incident handling.","sec.l4":"Risk & vulnerability","sec.l4d":"Visibility to prioritize fixes.","sec.l5":"Data & continuity","sec.l5d":"Backup, recovery and resilience.","sec.l6":"Awareness","sec.l6d":"Support for a security culture.",
+    "set.kicker":"Who we serve","set.title":"Government and business, in Brazil and abroad","set.sub":"Security and technology solutions adapted to each sector's requirements, with service in Portuguese and English.",
+    "gov.t":"Government & public sector","gov.p":"Security services and technology solutions for public organizations that need to protect data, ensure continuity of citizen services and modernize their infrastructure.",
+    "gov.l1":"Cybersecurity and high-capacity firewalls for government networks","gov.l2":"Technical specifications to support procurement and public bidding processes","gov.l3":"Projects guided by information security best practices and Brazil's LGPD (data protection law)","gov.l4":"Connectivity, infrastructure and monitoring for public operations","gov.cta":"Talk about public sector projects",
+    "corp.t":"Enterprises — national and international markets","corp.p":"A technology partnership for companies that need to protect data, connect sites and scale operations securely, in Brazil and abroad.",
+    "corp.l1":"Protection of corporate environments, endpoints, e-mail and identities","corp.l2":"Site interconnection, SD-WAN and connection continuity","corp.l3":"Cloud, Microsoft 365, backup and recovery","corp.l4":"Consultative service in Portuguese and English","corp.cta":"Talk about corporate projects",
+    "met.kicker":"How we work","met.title":"A clear journey, focused on results.","met.sub":"From the first conversation to the evolution of the environment, every step is carried out with transparency and alignment.",
+    "met.s":"Step 01","met.s2":"Step 02","met.s3":"Step 03","met.s4":"Step 04",
+    "met.1":"Understanding","met.1d":"We map objectives, context, needs and operational challenges.","met.2":"Solution design","met.2d":"We define scope, architecture, alternatives and project priorities.","met.3":"Deployment","met.3d":"We coordinate vendors, resources and technical execution according to the scope.","met.4":"Follow-up","met.4d":"We support operations and identify opportunities for evolution.",
+    "cta.t":"Is your operation ready for the next level of security?","cta.p":"Let's talk about the challenges and opportunities of your company or public organization.","cta.b":"Request a conversation",
+    "ct.kicker":"Contact TEC3IT","ct.title":"Shall we build the next solution together?","ct.sub":"Tell us a bit about your needs. Our team will understand the scenario and point you to the best path.",
+    "ct.info":"Consultative service","ct.infop":"Get in touch to talk about cybersecurity, firewalls, connectivity, infrastructure, cloud or special projects.",
+    "ct.company":"Company","ct.scope":"Sectors","ct.scopev":"Private companies and public sector","ct.loc":"Location","ct.locv":"Rua Doutor Celso Dias Gomes, 196 – Niterói/RJ, Brazil | Service in other regions upon request","ct.phone":"Mobile / WhatsApp","ct.wa":"Chat on WhatsApp",
+    "f.name":"Name","f.namePh":"Your name","f.company":"Company / Organization","f.companyPh":"Company or organization name","f.emailPh":"you@company.com","f.phone":"Phone","f.subject":"Subject",
+    "f.o0":"Select a solution","f.o1":"Cybersecurity","f.o2":"High-capacity firewall","f.o3":"Managed services & SOC","f.o4":"Telecommunications & connectivity","f.o5":"Infrastructure & networks","f.o6":"Cloud & Microsoft","f.o7":"Data center & backup","f.o8":"IoT & monitoring","f.o9":"Consulting & projects","f.o10":"Government / public sector projects","f.o11":"Other",
+    "f.msg":"How can we help?","f.msgPh":"Briefly describe your need or project.",
+    "f.privacy":"When you submit, your e-mail app will open with the request filled in, addressed to comercial@tec3it.com.br. Your data will only be used to respond to this request.","f.send":"Send by e-mail",
+    "ft.desc":"TEC3IT Tecnologia e Consultoria Ltda. Cybersecurity, high-capacity firewalls and technology solutions for business and government.","ft.nav":"Navigation","ft.addr":"Rua Doutor Celso Dias Gomes, 196 – Niterói/RJ, Brazil","ft.rights":"All rights reserved.","ft.tag":"Connectivity • Security • Infrastructure • Innovation","ft.top":"Back to top ↑",
+    "faq.kicker":"FAQ","faq.title":"Before our first conversation",
+    "faq.q1":"Does TEC3IT work outside Niterói?","faq.a1":"Yes. Our headquarters are in Niterói/RJ, and service in other regions of Brazil and abroad is available upon request.",
+    "faq.q2":"Do you work with public organizations?","faq.a2":"Yes. We provide security services and technology solutions for the public sector, including technical specifications to support procurement and public bidding processes, with projects guided by Brazil's LGPD.",
+    "faq.q3":"Can we be served in English?","faq.a3":"Yes. We work in Portuguese and English, for companies in Brazil and abroad.",
+    "faq.q4":"Do you work with a specific vendor?","faq.a4":"We integrate different technologies and vendors. The choice is made for each project, according to the organization's environment, maturity and priorities.",
+    "faq.q5":"How does a project start?","faq.a5":"With an understanding conversation: we map objectives, context and operational challenges. From there, we design the solution with scope, architecture and priorities.",
+    "f.privacy2":"Choose how to send it: through your e-mail app or WhatsApp, with the message already filled in. Your data will only be used to respond to this request.","f.sendWa":"Send via WhatsApp","ft.policy":"Privacy policy","close":"Close",
+    "util.loc":"Niterói/RJ, Brazil, serving clients in Brazil and abroad",
+    "map.title":"Borderless protection: from Niterói to the world","map.live":"Live","map.aria":"Illustrative world map with connections from Niterói and threats being blocked",
+    "map.k1":"Protected connection","map.k2":"Threat blocked","map.k3":"TEC3IT headquarters · Niterói/RJ","map.note":"Illustrative visualization",
+    "ck.text":"We use Google Analytics cookies to understand how the site is used and improve your experience. They are only turned on if you accept.","ck.yes":"Accept","ck.no":"Decline","ck.prefs":"Cookie preferences",
+    "sl.aria":"TEC3IT highlights","sl.pick":"Choose a highlight","sl.prev":"Previous highlight","sl.next":"Next highlight","sl.pause":"Pause highlights","sl.play":"Play highlights",
+    "sl.cta":"Explore the solution","sl.l4":"Connectivity","sl.l5":"Brazil & world",
+    "sl2.p":"Perimeter protection sized for high-traffic environments and critical operations, with advanced inspection, segmentation and secure access.",
+    "_title":"TEC3IT | Cybersecurity, High-Capacity Firewalls and IT Solutions",
+    "_sent":"Your e-mail app should open with the request. If it doesn't, write to comercial@tec3it.com.br.",
+    "_invalid":"Please fill in the required fields (name, valid e-mail and message).","_invalidWa":"Please fill in your name and message.","_sentWa":"WhatsApp should open with your message. Just tap send."
+  };
+  var PT_TITLE = document.title;
+  var PT_SENT = "Seu aplicativo de e-mail deve abrir com a solicitação. Se não abrir, escreva para comercial@tec3it.com.br.";
+  var PT_INVALID = "Preencha os campos obrigatórios (nome, e-mail válido e mensagem).";
+  var PT_INVALID_WA = "Preencha seu nome e a mensagem.";
+  var PT_SENT_WA = "O WhatsApp deve abrir com sua mensagem. É só tocar em enviar.";
+  var lang = "pt";
+  // phones and tablets get a lighter animation budget, and canvases hold still while the page scrolls
+  var LITE = window.matchMedia("(hover:none), (pointer:coarse), (max-width:760px)").matches;
+  if (LITE) document.documentElement.classList.add("lite");
+  var SCROLLING = false, scrollTimer = null;
+  window.addEventListener("scroll", function(){ SCROLLING = true; clearTimeout(scrollTimer); scrollTimer = setTimeout(function(){ SCROLLING = false; }, 160); }, {passive:true});
+  function gate(now, g){                 // true = skip drawing this frame
+    if (!LITE) return false;
+    if (now - (g.t || 0) < (SCROLLING ? 48 : 32)) return true; // ~30 fps on phones, ~20 fps while scrolling
+    g.t = now; return false;
+  }
+
+  // ---- Firebase Analytics, only with consent and only on the published (https) site ----
+  var FB_VERSION = "13.4.0";
+  var FB_CONFIG = {
+    apiKey: "AIzaSyCONvPsU7dMl-uCeNJ7Bxzc4djCNjYVPjY",
+    authDomain: "tec3it-9693a.firebaseapp.com",
+    projectId: "tec3it-9693a",
+    storageBucket: "tec3it-9693a.firebasestorage.app",
+    messagingSenderId: "296771877011",
+    appId: "1:296771877011:web:964c54711fe177cb24f566",
+    measurementId: "G-B9GF4KFNBX"
+  };
+  var fa = null, faMod = null, faLoading = false, faQueue = [];
+  function loadAnalytics(){
+    if (fa || faLoading || location.protocol !== "https:") return;
+    faLoading = true;
+    var base = "https://www.gstatic.com/firebasejs/" + FB_VERSION + "/";
+    Promise.all([import(base + "firebase-app.js"), import(base + "firebase-analytics.js")]).then(function(m){
+      return m[1].isSupported().then(function(ok){
+        if (!ok) return;
+        faMod = m[1]; fa = faMod.getAnalytics(m[0].initializeApp(FB_CONFIG));
+        faMod.setAnalyticsCollectionEnabled(fa, true);
+        faQueue.forEach(function(e){ faMod.logEvent(fa, e[0], e[1]); }); faQueue = [];
+      });
+    }).catch(function(){}).then(function(){ faLoading = false; });
+  }
+  function track(name, params){
+    if (fa) faMod.logEvent(fa, name, params || {});
+    else if (faLoading && faQueue.length < 20) faQueue.push([name, params || {}]);
+  }
+  function getConsent(){ try { return localStorage.getItem("tec3it-consent"); } catch(e){ return null; } }
+  function setConsent(v){ try { localStorage.setItem("tec3it-consent", v); } catch(e){} }
+  var ck = document.getElementById("consent");
+  function showConsent(show){ ck.hidden = !show; document.body.classList.toggle("ck-open", show); }
+  function dropGaCookies(){
+    document.cookie.split(";").forEach(function(c){
+      var n = c.split("=")[0].trim();
+      if (/^_ga/.test(n)) { var host = location.hostname, parts = host.split(".");
+        for (var i = 0; i < parts.length - 1; i++) { var d = parts.slice(i).join("."); document.cookie = n + "=; Max-Age=0; path=/; domain=." + d; }
+        document.cookie = n + "=; Max-Age=0; path=/"; }
+    });
+  }
+  document.getElementById("ckYes").addEventListener("click", function(){ setConsent("yes"); showConsent(false); loadAnalytics(); });
+  document.getElementById("ckNo").addEventListener("click", function(){
+    setConsent("no"); showConsent(false);
+    if (fa) faMod.setAnalyticsCollectionEnabled(fa, false);
+    dropGaCookies();
+  });
+  document.getElementById("ckPrefs").addEventListener("click", function(){ showConsent(true); document.getElementById("ckYes").focus(); });
+  var consentNow = getConsent();
+  if (consentNow === "yes") loadAnalytics();
+  else if (consentNow !== "no") setTimeout(function(){ showConsent(true); }, 1200);
+  var nodes = document.querySelectorAll("[data-i18n]");
+  nodes.forEach(function(el){ el.dataset.pt = el.textContent; });
+  var aria = document.querySelectorAll("[data-i18n-aria]");
+  aria.forEach(function(el){ el.dataset.ptAria = el.getAttribute("aria-label"); });
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  phs.forEach(function(el){ el.dataset.ptPh = el.getAttribute("placeholder"); });
+
+  var menuBtn = document.getElementById("menuBtn");
+  var navlinks = document.getElementById("navlinks");
+  function setMenu(open){
+    navlinks.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", lang === "en" ? EN[open ? "menuClose" : "menuOpen"] : (open ? "Fechar menu" : "Abrir menu"));
+  }
+  function apply(l){
+    lang = l === "en" ? "en" : "pt";
+    var en = lang === "en";
+    nodes.forEach(function(el){ var k = el.dataset.i18n; el.textContent = en && EN[k] != null ? EN[k] : el.dataset.pt; });
+    aria.forEach(function(el){ var k = el.dataset.i18nAria; el.setAttribute("aria-label", en && EN[k] != null ? EN[k] : el.dataset.ptAria); });
+    phs.forEach(function(el){ var k = el.dataset.i18nPh; el.setAttribute("placeholder", en && EN[k] != null ? EN[k] : el.dataset.ptPh); });
+    document.documentElement.lang = en ? "en" : "pt-BR";
+    document.title = en ? EN._title : PT_TITLE;
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+    setMenu(navlinks.classList.contains("open"));
+    try { localStorage.setItem("tec3it-lang", lang); } catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ apply(b.dataset.lang); track("language_change", {language:b.dataset.lang}); }); });
+  document.querySelectorAll('a[href^="https://wa.me"]').forEach(function(a){ a.addEventListener("click", function(){ track("contact_click", {channel:"whatsapp"}); }); });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){ a.addEventListener("click", function(){ track("contact_click", {channel:"email"}); }); });
+  var saved = null;
+  try { saved = localStorage.getItem("tec3it-lang"); } catch(e){}
+  var q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "pt") saved = q;
+  if (saved === "en") apply("en");
+
+  menuBtn.addEventListener("click", function(){ setMenu(!navlinks.classList.contains("open")); });
+  navlinks.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && navlinks.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener("click", function(e){ if (navlinks.classList.contains("open") && !e.target.closest(".header")) setMenu(false); });
+
+  // header state, read progress, method timeline progress
+  var header = document.querySelector(".header"), bar = document.getElementById("progress");
+  var method = document.getElementById("method"), steps = method.querySelectorAll(".step");
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle("scrolled", y > 10);
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
+    var r = method.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh * 0.78 - r.top) / (r.height + vh * 0.25)));
+    method.style.setProperty("--prog", p.toFixed(3));
+    steps.forEach(function(s, i){ s.classList.toggle("done", p >= i / steps.length + 0.02); });
+  }
+  var sTick = false; window.addEventListener("scroll", function(){ if (!sTick) { sTick = true; requestAnimationFrame(function(){ sTick = false; onScroll(); }); } }, {passive:true}); window.addEventListener("resize", onScroll); onScroll();
+
+  // active nav link
+  var ids = ["inicio","empresa","solucoes","seguranca","setores","metodo","contato"];
+  if ("IntersectionObserver" in window) {
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) navlinks.querySelectorAll("a").forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    ids.forEach(function(id){ var s = document.getElementById(id); if (s) navObs.observe(s); });
+  }
+
+  // solutions tabs (arrow keys move between tabs)
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).classList.toggle("on", on);
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectTab(t); });
+    t.addEventListener("keydown", function(e){
+      var k = e.key, n = null;
+      if (k === "ArrowDown" || k === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (k === "ArrowUp" || k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (k === "Home") n = tabs[0];
+      if (k === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  // security rings <-> layer list
+  var layerBtns = document.querySelectorAll(".layer");
+  var ringEls = document.querySelectorAll("#rings [data-l]");
+  function hot(l){
+    layerBtns.forEach(function(b){ b.classList.toggle("hot", b.dataset.l === l); });
+    ringEls.forEach(function(r){ r.classList.toggle("hot", r.dataset.l === l); });
+  }
+  layerBtns.forEach(function(b){
+    b.addEventListener("mouseenter", function(){ hot(b.dataset.l); });
+    b.addEventListener("focus", function(){ hot(b.dataset.l); });
+    b.addEventListener("click", function(){ hot(b.dataset.l); });
+  });
+  document.querySelectorAll("#rings circle.r").forEach(function(c){ c.addEventListener("mouseenter", function(){ hot(c.dataset.l); }); });
+  hot("1");
+
+  // contact form -> mailto (no backend)
+  var form = document.getElementById("contactForm");
+  var status = document.getElementById("formStatus");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var en = lang === "en";
+    var nome = form.nome.value.trim(), email = form.email.value.trim(), msg = form.mensagem.value.trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!nome || !emailOk || !msg) { status.style.color = "#ffb27a"; status.textContent = en ? EN._invalid : PT_INVALID; return; }
+    var m = buildMsg();
+    var subject = "[Site TEC3IT] " + m.assunto + " - " + nome;
+    var body = m.body;
+    status.style.color = "#9fe3bf";
+    status.textContent = en ? EN._sent : PT_SENT;
+    track("generate_lead", {method:"email", assunto:m.assunto});
+    window.location.href = "mailto:comercial@tec3it.com.br?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+  function buildMsg(){
+    var en = lang === "en";
+    var assuntoSel = form.assunto.value || (en ? "Contact via website" : "Contato pelo site");
+    var L = en ? {n:"Name",c:"Company/Organization",e:"E-mail",p:"Phone",s:"Subject",m:"Message"} : {n:"Nome",c:"Empresa/Órgão",e:"E-mail",p:"Telefone",s:"Assunto",m:"Mensagem"};
+    var lines = [L.n+": "+form.nome.value.trim()];
+    if (form.empresa.value.trim()) lines.push(L.c+": "+form.empresa.value.trim());
+    if (form.email.value.trim()) lines.push(L.e+": "+form.email.value.trim());
+    if (form.telefone.value.trim()) lines.push(L.p+": "+form.telefone.value.trim());
+    lines.push(L.s+": "+assuntoSel);
+    return {assunto:assuntoSel, body:lines.join("\n")+"\n\n"+L.m+":\n"+form.mensagem.value.trim()};
+  }
+  document.getElementById("sendWa").addEventListener("click", function(){
+    var en = lang === "en";
+    if (!form.nome.value.trim() || !form.mensagem.value.trim()) { status.style.color = "#ffb27a"; status.textContent = en ? EN._invalidWa : PT_INVALID_WA; return; }
+    var text = (en ? "Hello! I'm reaching out through the TEC3IT website.\n\n" : "Olá! Estou entrando em contato pelo site da TEC3IT.\n\n") + buildMsg().body;
+    status.style.color = "#9fe3bf"; status.textContent = en ? EN._sentWa : PT_SENT_WA;
+    track("generate_lead", {method:"whatsapp_form"});
+    window.open("https://wa.me/5521993330234?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+
+  var dlg = document.getElementById("policy");
+  document.querySelectorAll("[data-open-policy]").forEach(function(b){
+    b.addEventListener("click", function(){ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+  });
+  document.getElementById("polClose").addEventListener("click", function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  if (location.hash === "#privacidade" && dlg.showModal) dlg.showModal();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HERO_IDX = 0;
+  function whenVisible(el, on, off){
+    if (!("IntersectionObserver" in window)) { on(); return; }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ (e.isIntersecting && !document.hidden) ? on() : off(); }); }).observe(el);
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) off(); else { var r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) on(); } });
+  }
+
+  // ---- decrypt text effect ----
+  var GLY = "01/\\|[]{}<>-_=+:;";
+  function scramble(el, dur){
+    if (REDUCE || el.dataset.scrambling) return;
+    var final = el.textContent, start = performance.now(); el.dataset.scrambling = "1";
+    (function step(now){
+      var p = Math.min(1, (now - start) / dur), n = Math.floor(final.length * p), out = "";
+      for (var i = 0; i < final.length; i++) {
+        var ch = final[i];
+        out += (i < n || ch === " ") ? ch : GLY[(Math.random() * GLY.length) | 0];
+      }
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(step); else { el.textContent = final; delete el.dataset.scrambling; }
+    })(start);
+  }
+  var h1 = document.querySelector(".hero h1");
+  if (!REDUCE) {
+    h1.style.height = h1.offsetHeight + "px"; h1.style.overflow = "hidden";
+    setTimeout(function(){ h1.style.height = ""; h1.style.overflow = ""; }, 1500);
+    h1.querySelectorAll("span").forEach(function(el, i){ setTimeout(function(){ scramble(el, 900); }, 150 + i * 260); });
+  }
+  if ("IntersectionObserver" in window) {
+    var tagObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { scramble(e.target, 700); tagObs.unobserve(e.target); } }); }, {threshold:1});
+    document.querySelectorAll(".gutter .tag").forEach(function(t){ tagObs.observe(t); });
+  }
+
+  // ---- cursor spotlight on the grid ----
+  var spot = document.getElementById("spot");
+  if (!REDUCE && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    window.addEventListener("pointermove", function(e){ spot.style.setProperty("--sx", e.clientX + "px"); spot.style.setProperty("--sy", e.clientY + "px"); spot.classList.add("on"); }, {passive:true});
+    document.addEventListener("pointerleave", function(){ spot.classList.remove("on"); });
+  } else if (!REDUCE) {                    // phones: the grid follows the finger
+    var spotT = null;
+    var touchSpot = function(e){ var t = e.touches && e.touches[0]; if (!t) return; spot.style.setProperty("--sx", t.clientX + "px"); spot.style.setProperty("--sy", t.clientY + "px"); spot.classList.add("on"); clearTimeout(spotT); };
+    window.addEventListener("touchstart", touchSpot, {passive:true});
+    window.addEventListener("touchmove", touchSpot, {passive:true});
+    window.addEventListener("touchend", function(){ clearTimeout(spotT); spotT = setTimeout(function(){ spot.classList.remove("on"); }, 450); }, {passive:true});
+  }
+
+  // ---- hero slider ----
+  (function(){
+    var hero = document.getElementById("inicio"), slides = hero.querySelectorAll(".slide"), segs = hero.querySelectorAll(".seg");
+    var pauseBtn = document.getElementById("slPause"), n = slides.length, idx = 0, userPaused = false, DUR = 8000;
+    hero.style.setProperty("--dur", DUR + "ms");
+    slides.forEach(function(sl, i){ sl.setAttribute("aria-label", (i + 1) + " / " + n); if (i) sl.setAttribute("aria-hidden", "true"); });
+    function go(i){
+      i = (i + n) % n; if (i === idx) return;
+      slides[idx].classList.remove("on"); slides[idx].setAttribute("aria-hidden", "true");
+      segs.forEach(function(sg, k){ sg.classList.remove("on"); sg.classList.toggle("done", k < i); sg.setAttribute("aria-selected", k === i ? "true" : "false"); });
+      var bar = segs[i].querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+      idx = i; HERO_IDX = i;
+      slides[i].classList.add("on"); slides[i].removeAttribute("aria-hidden"); segs[i].classList.add("on");
+      if (i === 0) document.querySelectorAll(".hero h1 > span").forEach(function(el, k){ setTimeout(function(){ scramble(el, 700); }, 200 + k * 200); });
+      else { var t = slides[i].querySelector(".ttl"); setTimeout(function(){ scramble(t, 800); }, 450); }
+    }
+    var tog = document.getElementById("slToggle"), timer = null, remaining = DUR, startT = 0, paused = false;
+    var PAUSE_ICO = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>', PLAY_ICO = '<path d="M7 4.5v15l12.5-7.5z"/>';
+    function ringReset(){ tog.classList.remove("run"); void tog.offsetWidth; tog.classList.add("run"); }
+    function schedule(){ clearTimeout(timer); startT = Date.now(); timer = setTimeout(function(){ go(idx + 1); remaining = DUR; ringReset(); schedule(); }, remaining); }
+    function restart(){ remaining = DUR; ringReset(); if (!paused) schedule(); }
+    tog.addEventListener("click", function(){
+      paused = !paused; tog.classList.toggle("paused", paused);
+      if (paused) { clearTimeout(timer); remaining = Math.max(400, remaining - (Date.now() - startT)); } else schedule();
+      tog.querySelector(".ico").innerHTML = paused ? PLAY_ICO : PAUSE_ICO;
+      var en = lang === "en"; tog.setAttribute("aria-label", paused ? (en ? EN["sl.play"] : "Retomar destaques") : (en ? EN["sl.pause"] : "Pausar destaques"));
+    });
+    restart();
+    hero.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") { go(idx + 1); restart(); } if (e.key === "ArrowLeft") { go(idx - 1); restart(); } });
+    var x0 = null, y0 = 0;
+    hero.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+    hero.addEventListener("touchend", function(e){
+      if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
+    }, {passive:true});
+    hero.querySelectorAll("[data-tab]").forEach(function(a){ a.addEventListener("click", function(){ var t = document.getElementById("t-" + a.dataset.tab); if (t) t.click(); }); });
+  })();
+
+  // ---- circuit board in perspective, with data pulses (hero backdrop) ----
+  (function(){
+    var cv = document.getElementById("circuit"); if (!cv || !cv.getContext) return;
+    var hero = cv.parentNode, ctx = cv.getContext("2d"), layer = document.createElement("canvas"), lctx = layer.getContext("2d");
+    var W = 0, H = 0, dpr = LITE ? 1 : Math.min(window.devicePixelRatio || 1, 1.5), traces = [], pulses = [], chips = [], G = {};
+    var GW = 120, GH = 70, DIRS = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+    function proj(gx, gy){                       // board plane -> screen
+      var z = 1 + gy / GH * 7, u = (gx / GW * 2 - 1) * 2.6;
+      return [W * 0.62 + u * W * 0.55 / z, H * 0.26 + H * 0.82 / z, 1 / z];
+    }
+    function build(){
+      traces = []; chips = [];
+      var occ = new Uint8Array(GW * GH), tries = 0;
+      function free(x, y){ return x >= 0 && y >= 0 && x < GW && y < GH && !occ[y * GW + x]; }
+      for (var c = 0; c < 9; c++) {             // chips first
+        var cx = 8 + Math.random() * (GW - 24) | 0, cy = 4 + Math.random() * (GH - 16) | 0, cw = 4 + (Math.random() * 6 | 0), ch = 3 + (Math.random() * 4 | 0);
+        chips.push([cx, cy, cw, ch]);
+        for (var yy = cy - 1; yy <= cy + ch; yy++) for (var xx = cx - 1; xx <= cx + cw; xx++) if (xx >= 0 && yy >= 0 && xx < GW && yy < GH) occ[yy * GW + xx] = 1;
+      }
+      while (traces.length < (LITE ? 200 : 420) && tries++ < 6000) {
+        var x = Math.random() * GW | 0, y = Math.random() * GH | 0;
+        if (!free(x, y)) continue;
+        var d = (Math.random() * 4 | 0) * 2, pts = [[x, y]], len = 0, seg = 2 + (Math.random() * 6 | 0), max = 8 + (Math.random() * 26 | 0);
+        occ[y * GW + x] = 1;
+        while (len < max) {
+          if (seg-- <= 0) { d = (d + (Math.random() < .5 ? 1 : 7)) % 8; seg = 2 + (Math.random() * 7 | 0); }
+          var nx = x + DIRS[d][0], ny = y + DIRS[d][1];
+          if (!free(nx, ny)) break;
+          x = nx; y = ny; occ[y * GW + x] = 1; len++;
+          var lp = pts[pts.length - 1];
+          if (pts.length > 1) { var pp = pts[pts.length - 2]; if (Math.sign(lp[0]-pp[0]) === DIRS[d][0] && Math.sign(lp[1]-pp[1]) === DIRS[d][1]) { pts[pts.length - 1] = [x, y]; continue; } }
+          pts.push([x, y]);
+        }
+        if (len >= 4) traces.push(pts);
+      }
+    }
+    function drawLayer(){
+      layer.width = W * dpr; layer.height = H * dpr; lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.clearRect(0, 0, W, H); lctx.lineCap = "round"; lctx.lineJoin = "round";
+      chips.forEach(function(c){
+        var a = proj(c[0], c[1]), b = proj(c[0] + c[2], c[1]), e = proj(c[0] + c[2], c[1] + c[3]), f = proj(c[0], c[1] + c[3]);
+        lctx.beginPath(); lctx.moveTo(a[0], a[1]); lctx.lineTo(b[0], b[1]); lctx.lineTo(e[0], e[1]); lctx.lineTo(f[0], f[1]); lctx.closePath();
+        lctx.fillStyle = "rgba(20,40,90," + (0.55 * a[2] + 0.1).toFixed(2) + ")"; lctx.fill();
+        lctx.strokeStyle = "rgba(130,170,255," + (0.45 * a[2] + 0.05).toFixed(2) + ")"; lctx.lineWidth = 1; lctx.stroke();
+      });
+      traces.forEach(function(t){
+        var s0 = proj(t[0][0], t[0][1]);
+        lctx.beginPath();
+        t.forEach(function(p, i){ var q = proj(p[0], p[1]); i ? lctx.lineTo(q[0], q[1]) : lctx.moveTo(q[0], q[1]); });
+        lctx.strokeStyle = "rgba(90,140,230," + (0.5 * s0[2] + 0.07).toFixed(3) + ")"; lctx.lineWidth = Math.max(0.6, 2.2 * s0[2]); lctx.stroke();
+        [t[0], t[t.length - 1]].forEach(function(p){
+          var q = proj(p[0], p[1]); lctx.beginPath(); lctx.arc(q[0], q[1], Math.max(0.8, 3 * q[2]), 0, 6.283);
+          lctx.strokeStyle = "rgba(130,170,255," + (0.5 * q[2] + 0.05).toFixed(3) + ")"; lctx.lineWidth = 1; lctx.stroke();
+        });
+      });
+    }
+    function size(){
+      var r = hero.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build(); drawLayer(); pulses = [];
+    }
+    function lenOf(t){ var L = 0; for (var i = 1; i < t.length; i++) L += Math.max(Math.abs(t[i][0]-t[i-1][0]), Math.abs(t[i][1]-t[i-1][1])); return L; }
+    function at(t, d){
+      for (var i = 1; i < t.length; i++) {
+        var a = t[i-1], b = t[i], sl = Math.max(Math.abs(b[0]-a[0]), Math.abs(b[1]-a[1]));
+        if (d <= sl) { var k = sl ? d / sl : 0; return [a[0] + (b[0]-a[0]) * k, a[1] + (b[1]-a[1]) * k]; }
+        d -= sl;
+      }
+      return t[t.length - 1];
+    }
+    function spawn(){
+      var t = traces[(Math.random() * traces.length) | 0]; if (!t) return;
+      var rev = Math.random() < .5; if (rev) t = t.slice().reverse();
+      pulses.push({t:t, L:lenOf(t), d:0, v:0.12 + Math.random() * 0.16, o:Math.random() < .3});
+    }
+    var raf = null, last = 0;
+    function frame(now){
+      if (gate(now, G)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(50, now - (last || now)); last = now;
+      if (HERO_IDX !== 0) { raf = requestAnimationFrame(frame); return; }
+      ctx.clearRect(0, 0, W, H); ctx.drawImage(layer, 0, 0, W, H);
+      while (pulses.length < (LITE ? 26 : 72)) spawn();
+      ctx.lineCap = "round";
+      for (var i = pulses.length - 1; i >= 0; i--) {
+        var P = pulses[i]; P.d += P.v * dt / 16;
+        if (P.d > P.L + 4) { pulses.splice(i, 1); continue; }
+        var col = P.o ? "255,154,61" : "120,200,255";
+        var steps = 6, prev = null;
+        for (var k = 0; k <= steps; k++) {
+          var dd = Math.max(0, Math.min(P.L, P.d - (steps - k) * 0.6)), g = at(P.t, dd), q = proj(g[0], g[1]);
+          if (prev) { ctx.strokeStyle = "rgba(" + col + "," + (k / steps * 0.9 * (0.35 + q[2])).toFixed(3) + ")"; ctx.lineWidth = Math.max(1, 3.2 * q[2]); ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+          prev = q;
+        }
+        if (P.d <= P.L) { ctx.fillStyle = "rgba(" + col + ",1)"; if (!LITE) { ctx.shadowColor = "rgba(" + col + ",.9)"; ctx.shadowBlur = 10 * prev[2] + 4; } ctx.beginPath(); ctx.arc(prev[0], prev[1], Math.max(1.2, 3.4 * prev[2]), 0, 6.283); ctx.fill(); ctx.shadowBlur = 0; }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    size(); cv.classList.add("ready");
+    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
+    if (REDUCE) { for (var i = 0; i < 30; i++) { spawn(); pulses[i].d = Math.random() * pulses[i].L; } frame(performance.now()); cancelAnimationFrame(raf); raf = null; return; }
+    whenVisible(hero, function(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }, function(){ if (raf) { cancelAnimationFrame(raf); raf = null; } });
+  })();
+
+  // ---- global threat map ----
+  (function(){
+    var cv = document.getElementById("threatMap"); if (!cv || !cv.getContext) return;
+    var LAND = "AAAABhA24P///oAAAAAAEAAOwAAAAAAAAAAEACAAf//wAAEAADAAf/oAAAAAAAAAHdnn0AH//gAAAAAMDD///8DgAAADwAAD4z/wH/8gAAAoACDf//////wAgf///+wdjwD/8AAAH/iL//////////+D//////h2H/gAAAf+z/+/////////EX/////9n4D8AeAB++///////////+Af/////wkcBwAAAH5///////////99EP9////gHgAQAAAH5v//////////HAADgH///gH0AAAAEEx/////////+AIAACAC///8D+AAAAGCz/////////4A8AAAAAf///v/gAAALAL/////////wAwAAAAAf///n/wAAAbv///////////AgAAAAAL/////QAAAEf//////////9AAAAAAAB////sYAAAD///////////8AAAAAAAD////9AAAAB//7f///////4AAAAAAAD////0AAAAB/Pwf///////xQAAAAAAD////gAAAAPynwH//////+DAAAAAAAD///+AAAAAPCbP///////eCAAAAAAAD///8AAAAAfABf//////+ECAAAAAAAB///8AAAAAEeAC///////GMAAAAAAAA///4AAAAAH+AA///////AgAAAAAAAAf//wAAAAAf/jB///////hAAAAAAAAAL//gAAAAAf/7//f/////AAAAAAAAAAD/AQAAAAA///9/P/////gAAAAAAAAAB+AUAAAAB///+/h/////AAAAAAAAAAC+AAAAAAD////f0D///+gAAAAAAAAAAeAQAAAAD////P/B/7/4AAAAAAAAAAAeEGAAAAD////v+A/j+AAAAAAAAAAAAPsAwAAAD////n8A/B+ggAAAAAAAAAAB8AAAAAD////3wAeBfAgAAAAAAAAAAAPABAAAH////7gAcAfggAAAAAAAAAAADAAAAAD////8AAcAXgoAAAAAAAAAAABD6AAAB////9wAMATAYAAAAAAAAAAAAz/AAAB/////gAKAQAIAAAAAAAAAAAAH/gAAAf////gACAICIAAAAAAAAAAAAH/8AAAAH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAB//8AAAAM+wAAAAAAAAAAAAP//gAAAB//4AAAAccwgAAAAAAAAAAAP//+AAAB//wAAAAGFk/AAAAAAAAAAAP///AAAA//gAAAACAAHsAAAAAAAAAAP///gAAA//wAAAAAwBHwAAAAAAAAAAH///AAAAf/wAAAAABIAIAAAAAAAAAAH//+AAAAf/wAAAAAABgAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAB//+AAAA//wgAAAAAPxgBAAAAAAAAAA//8AAAA//jgAAAAAf/gAAAAAAAAAAAf/8AAAA//DAAAAAAf/wAAAAAAAAAAAf/4AAAAf/DAAAAAD//4AAAAAAAAAAAf/gAAAAf/DAAAAAH//8AAAAAAAAAAAf/AAAAAf8AAAAAAH//+AAAAAAAAAAAf/AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/8AAAAAH4AAAAAAD//8AAAAAAAAAAA/4AAAAAHwAAAAAADwf8AAAAAAAAAAA/gAAAAAAAAAAAAAAAH4AAAAAAAAAAB/gAAAAAAAAAAAAAAAD4AEAAAAAAAAB+AAAAAAAAAAAAAAAAAAAEAAAAAAAAB8AAAAAAAAAAAAAAAAAwAIAAAAAAAAB4AAAAAAAAAAAAAAAAAAAQAAAAAAAABwAAAAAAAAAAAAAAAAAABgAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAACAAAAAAAAAAAAAAAAABwgAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAA", COLS = 180, ROWS = 66;
+    var bin = atob(LAND), bits = new Uint8Array(COLS * ROWS);
+    for (var i = 0; i < bits.length; i++) bits[i] = (bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
+    var ctx = cv.getContext("2d"), layer = document.createElement("canvas"), lctx = layer.getContext("2d");
+    var W = 0, H = 0, dpr = LITE ? 1 : Math.min(window.devicePixelRatio || 1, 2), arcs = [], bursts = [], G = {};
+    function xy(lat, lon){ return [(lon + 180) / 360 * W, (76 - lat) / 132 * H]; }
+    var HQ = [-22.9, -43.1];
+    var HUBS = [[-23.5,-46.6],[-15.8,-47.9],[-30.0,-51.2],[-3.7,-38.5],[-12.9,-38.5],[-33.4,-70.6],[4.7,-74.1],[19.4,-99.1],[25.8,-80.2],[40.7,-74.0],[37.8,-122.4],[38.7,-9.1],[51.5,-0.1],[50.1,8.7],[40.4,-3.7],[25.2,55.3],[1.35,103.8],[35.7,139.7],[-33.9,151.2],[-26.2,28.0],[6.5,3.4],[55.7,37.6],[28.6,77.2]];
+    function size(){
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layer.width = W * dpr; layer.height = H * dpr; lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cw = W / COLS, ch = H / ROWS, rad = Math.max(0.8, Math.min(cw, ch) * 0.3);
+      lctx.clearRect(0, 0, W, H);
+      for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) if (bits[y * COLS + x]) {
+        lctx.fillStyle = "rgba(110,150,230,.42)"; lctx.beginPath(); lctx.arc((x + .5) * cw, (y + .5) * ch, rad, 0, 6.283); lctx.fill();
+      }
+      HUBS.forEach(function(h){ var p = xy(h[0], h[1]); lctx.fillStyle = "rgba(255,154,61,.85)"; lctx.beginPath(); lctx.arc(p[0], p[1], rad * 1.5, 0, 6.283); lctx.fill(); });
+    }
+    function spawn(){
+      var bad = Math.random() < .38, a, b;
+      if (bad) { a = HUBS[(Math.random() * HUBS.length) | 0]; b = Math.random() < .5 ? HQ : HUBS[(Math.random() * HUBS.length) | 0]; }
+      else { a = HQ; b = HUBS[(Math.random() * HUBS.length) | 0]; if (Math.random() < .3) a = HUBS[(Math.random() * HUBS.length) | 0]; }
+      if (a === b) return;
+      var p = xy(a[0], a[1]), q = xy(b[0], b[1]), dx = q[0] - p[0], dy = q[1] - p[1], dist = Math.sqrt(dx * dx + dy * dy);
+      arcs.push({p:p, q:q, c:[(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - dist * 0.32], t:0, v:0.0045 + Math.random() * 0.004, bad:bad, stop:bad ? 0.82 + Math.random() * 0.12 : 1});
+    }
+    function bz(A, t){ var u = 1 - t; return [u*u*A.p[0] + 2*u*t*A.c[0] + t*t*A.q[0], u*u*A.p[1] + 2*u*t*A.c[1] + t*t*A.q[1]]; }
+    var raf = null, last = 0, acc = 0;
+    function frame(now){
+      if (gate(now, G)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(50, now - (last || now)); last = now;
+      ctx.clearRect(0, 0, W, H); ctx.drawImage(layer, 0, 0, W, H);
+      acc += dt; while (acc > 420) { acc -= 420; spawn(); }
+      ctx.lineCap = "round";
+      for (var i = arcs.length - 1; i >= 0; i--) {
+        var A = arcs[i]; A.t += A.v * dt / 16;
+        var head = Math.min(A.t, A.stop), tail = Math.max(0, A.t - 0.45), fade = A.t > A.stop ? Math.max(0, 1 - (A.t - A.stop) * 3) : 1;
+        if (A.t > A.stop && !A.hit) { A.hit = true; var e = bz(A, A.stop); bursts.push({x:e[0], y:e[1], t:0, bad:A.bad}); }
+        if (fade <= 0) { arcs.splice(i, 1); continue; }
+        var col = A.bad ? "255,77,94" : "255,154,61";
+        ctx.beginPath();
+        for (var s = 0; s <= 28; s++) { var tt = tail + (Math.min(head, A.t) - tail) * s / 28, pt = bz(A, Math.max(0, tt)); s ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); }
+        ctx.strokeStyle = "rgba(" + col + "," + (0.75 * fade).toFixed(2) + ")"; ctx.lineWidth = 1.5; ctx.stroke();
+        if (A.t <= A.stop) { var hp = bz(A, head); ctx.fillStyle = "rgba(" + col + ",1)"; ctx.beginPath(); ctx.arc(hp[0], hp[1], 2.3, 0, 6.283); ctx.fill(); }
+      }
+      for (var j = bursts.length - 1; j >= 0; j--) {
+        var B = bursts[j]; B.t += dt / 900; if (B.t >= 1) { bursts.splice(j, 1); continue; }
+        ctx.strokeStyle = B.bad ? "rgba(255,77,94," + (1 - B.t).toFixed(2) + ")" : "rgba(255,154,61," + (0.8 * (1 - B.t)).toFixed(2) + ")";
+        ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(B.x, B.y, 3 + B.t * (B.bad ? 16 : 10), 0, 6.283); ctx.stroke();
+        if (B.bad) { var k = 4 * (1 - B.t); ctx.beginPath(); ctx.moveTo(B.x - k, B.y - k); ctx.lineTo(B.x + k, B.y + k); ctx.moveTo(B.x + k, B.y - k); ctx.lineTo(B.x - k, B.y + k); ctx.stroke(); }
+      }
+      var hq = xy(HQ[0], HQ[1]), pr = (now % 2000) / 2000;
+      ctx.strokeStyle = "rgba(130,170,255," + (1 - pr).toFixed(2) + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hq[0], hq[1], 4 + pr * 18, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = "#cfe0ff"; if (!LITE) { ctx.shadowColor = "#82aaff"; ctx.shadowBlur = 12; } ctx.beginPath(); ctx.arc(hq[0], hq[1], 4, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      raf = requestAnimationFrame(frame);
+    }
+    size();
+    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
+    if (REDUCE) { for (var i = 0; i < 14; i++) spawn(); arcs.forEach(function(a){ a.t = Math.min(a.stop, 0.3 + Math.random() * 0.5); }); frame(performance.now()); cancelAnimationFrame(raf); raf = null; return; }
+    whenVisible(cv, function(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }, function(){ if (raf) { cancelAnimationFrame(raf); raf = null; } });
+  })();
+
+  // ---- hero: protected perimeter ----
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var box = document.getElementById("perimeter"), cv = document.getElementById("perimeterCanvas");
+  if (!cv.getContext) return;
+  var ctx = cv.getContext("2d"), S = 0, dpr = LITE ? 1.5 : Math.min(window.devicePixelRatio || 1, 2), GP = {};
+  var N = LITE ? 300 : 520, sphere = [];
+  for (var i = 0; i < N; i++) {           // fibonacci sphere
+    var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
+    sphere.push([Math.cos(th) * rad, y, Math.sin(th) * rad]);
+  }
+  var arcs = [];                            // links between points on the globe
+  function newArc(){
+    var a = sphere[(Math.random() * N) | 0], b = sphere[(Math.random() * N) | 0];
+    var d = a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    if (d > 0.7 || d < -0.2) return null;
+    return {a:a, b:b, t:0, sp:0.006 + Math.random() * 0.006};
+  }
+  var packets = [], flashes = [];
+  var rot = 0, tiltX = -0.32, mx = 0, my = 0, tmx = 0, tmy = 0;
+  function size(){
+    var r = box.getBoundingClientRect();
+    S = r.width;
+    cv.width = S * dpr; cv.height = S * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function rotP(p){
+    var ry = rot + mx * 0.5, rx = tiltX + my * 0.3;
+    var x = p[0] * Math.cos(ry) + p[2] * Math.sin(ry);
+    var z = -p[0] * Math.sin(ry) + p[2] * Math.cos(ry);
+    var y = p[1] * Math.cos(rx) - z * Math.sin(rx);
+    z = p[1] * Math.sin(rx) + z * Math.cos(rx);
+    return [x, y, z];
+  }
+  function slerp(a, b, t){
+    var d = Math.max(-1, Math.min(1, a[0]*b[0]+a[1]*b[1]+a[2]*b[2])), om = Math.acos(d), so = Math.sin(om) || 1;
+    var k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so, lift = 1 + Math.sin(Math.PI * t) * 0.22;
+    return [(a[0]*k1 + b[0]*k2) * lift, (a[1]*k1 + b[1]*k2) * lift, (a[2]*k1 + b[2]*k2) * lift];
+  }
+  function spawn(){
+    var ang = Math.random() * Math.PI * 2;
+    packets.push({ang:ang, r:S * 0.56, v:S * (0.0022 + Math.random() * 0.0018), bad:Math.random() < 0.3, life:1});
+  }
+  var last = 0, acc = 0, running = true, raf = null;
+  function frame(now){
+    if (running && !reduce && (HERO_IDX !== 0 || gate(now, GP))) { raf = requestAnimationFrame(frame); return; }
+    var dt = Math.min(50, now - (last || now)); last = now;
+    var c = S / 2, R = S * 0.25, RS = S * 0.37;
+    mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+    rot += dt * 0.00012;
+    ctx.clearRect(0, 0, S, S);
+
+    // glow behind globe
+    var g = ctx.createRadialGradient(c, c, R * 0.2, c, c, R * 1.5);
+    g.addColorStop(0, "rgba(59,123,255,.22)"); g.addColorStop(1, "rgba(59,123,255,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R * 1.5, 0, Math.PI * 2); ctx.fill();
+
+    // globe points
+    for (var i = 0; i < N; i++) {
+      var p = rotP(sphere[i]), front = p[2] > 0;
+      var a = front ? 0.35 + p[2] * 0.6 : 0.1;
+      ctx.fillStyle = "rgba(150,185,255," + a.toFixed(3) + ")";
+      ctx.fillRect(c + p[0] * R - 0.9, c + p[1] * R - 0.9, front ? 2.2 : 1.4, front ? 2.2 : 1.4);
+    }
+    // arcs
+    if (arcs.length < 7 && Math.random() < 0.06) { var na = newArc(); if (na) arcs.push(na); }
+    for (var j = arcs.length - 1; j >= 0; j--) {
+      var A = arcs[j]; A.t += A.sp * dt / 16;
+      if (A.t > 1.6) { arcs.splice(j, 1); continue; }
+      var head = Math.min(1, A.t), tail = Math.max(0, A.t - 0.6);
+      ctx.beginPath();
+      for (var s = 0; s <= 24; s++) {
+        var tt = tail + (head - tail) * s / 24, q = rotP(slerp(A.a, A.b, tt));
+        if (s === 0) ctx.moveTo(c + q[0] * R, c + q[1] * R); else ctx.lineTo(c + q[0] * R, c + q[1] * R);
+      }
+      ctx.strokeStyle = "rgba(255,154,61,.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+      if (A.t <= 1) { var hp = rotP(slerp(A.a, A.b, head)); ctx.fillStyle = "#ffd2a8"; ctx.beginPath(); ctx.arc(c + hp[0] * R, c + hp[1] * R, 2.2, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    // firewall ring: segmented, slowly turning
+    var segs = 48, turn = now * 0.00006;
+    ctx.lineWidth = 3;
+    for (var k = 0; k < segs; k++) {
+      var a0 = turn + k * Math.PI * 2 / segs, a1 = a0 + Math.PI * 2 / segs * 0.72;
+      ctx.strokeStyle = k % 6 === 0 ? "rgba(248,112,0,.85)" : "rgba(248,112,0,.32)";
+      ctx.beginPath(); ctx.arc(c, c, RS, a0, a1); ctx.stroke();
+    }
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(150,180,240,.16)";
+    ctx.beginPath(); ctx.arc(c, c, RS + 14, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([2, 8]); ctx.beginPath(); ctx.arc(c, c, RS - 12, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+    // packets
+    acc += dt; while (acc > 260) { acc -= 260; spawn(); }
+    for (var m = packets.length - 1; m >= 0; m--) {
+      var P = packets[m]; P.r -= P.v * dt / 16 * (P.r < RS ? 0.8 : 1);
+      if (P.bad && P.r <= RS + 2) { flashes.push({ang:P.ang, t:0}); packets.splice(m, 1); continue; }
+      if (!P.bad && P.r < R * 1.02) { P.life -= 0.06; if (P.life <= 0) { packets.splice(m, 1); continue; } }
+      var px = c + Math.cos(P.ang) * P.r, py = c + Math.sin(P.ang) * P.r;
+      var tl = 16, tx = c + Math.cos(P.ang) * (P.r + tl), ty = c + Math.sin(P.ang) * (P.r + tl);
+      var col = P.bad ? "255,77,94" : "255,154,61";
+      if (LITE) ctx.strokeStyle = "rgba(" + col + "," + (0.5 * P.life).toFixed(2) + ")";
+      else { var lg = ctx.createLinearGradient(tx, ty, px, py); lg.addColorStop(0, "rgba(" + col + ",0)"); lg.addColorStop(1, "rgba(" + col + "," + (0.9 * P.life).toFixed(2) + ")"); ctx.strokeStyle = lg; } ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(px, py); ctx.stroke();
+      ctx.fillStyle = "rgba(" + col + "," + P.life.toFixed(2) + ")"; ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+    // blocked flashes on the ring
+    for (var f = flashes.length - 1; f >= 0; f--) {
+      var F = flashes[f]; F.t += dt / 600;
+      if (F.t >= 1) { flashes.splice(f, 1); continue; }
+      var fx = c + Math.cos(F.ang) * RS, fy = c + Math.sin(F.ang) * RS;
+      ctx.strokeStyle = "rgba(255,77,94," + (1 - F.t).toFixed(2) + ")"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(fx, fy, 4 + F.t * 16, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(c, c, RS, F.ang - 0.07, F.ang + 0.07); ctx.stroke();
+    }
+    if (running && !reduce) raf = requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener("resize", function(){ size(); if (reduce) prime(); });
+  box.addEventListener("pointermove", function(e){
+    var r = box.getBoundingClientRect();
+    tmx = (e.clientX - r.left) / r.width - 0.5; tmy = (e.clientY - r.top) / r.height - 0.5;
+  });
+  box.addEventListener("pointerleave", function(){ tmx = 0; tmy = 0; });
+  function prime(){                         // a still frame with packets mid-flight
+    packets = []; flashes = []; arcs = [];
+    for (var i = 0; i < 18; i++) { spawn(); packets[i].r = S * (0.4 + Math.random() * 0.16); }
+    for (var j = 0; j < 4; j++) { var a = newArc(); if (a) { a.t = 0.5 + Math.random() * 0.4; arcs.push(a); } }
+    flashes.push({ang:0.8, t:0.2}, {ang:3.6, t:0.35});
+    running = false; frame(performance.now()); running = true;
+  }
+  if (reduce) { prime(); return; }
+  function start(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop(){ if (raf) { cancelAnimationFrame(raf); raf = null; } }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting && !document.hidden ? start() : stop(); }); }).observe(box);
+  } else start();
+  document.addEventListener("visibilitychange", function(){ document.hidden ? stop() : start(); });
+})();
+</script>
+</body>
+</html>
