@@ -166,7 +166,7 @@ p{margin:0}
 .sl-toggle.paused .ring .prg{animation-play-state:paused}
 @keyframes ringfill{to{stroke-dashoffset:0}}
 /* faded technology image behind the whole site */
-.netbg{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:.7}
+.netbg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-3;pointer-events:none;opacity:.7;transform:translateZ(0);will-change:transform}
 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
 .hero-copy{position:relative;z-index:2}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid rgba(248,112,0,.4);background:rgba(248,112,0,.08);font-size:13.5px;color:#ffd7b5;font-weight:500}
@@ -1457,8 +1457,14 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
   (function(){
     var cv = document.getElementById("netbg"); if (!cv || !cv.getContext) return;
     var ctx = cv.getContext("2d"), W = 0, H = 0, D = 170, nodes = [], packets = [], pings = [], G = {}, raf = null, last = 0, pingT = 0;
+    var seededW = 0;
     function size(){
-      W = innerWidth; H = innerHeight; cv.width = W; cv.height = H;
+      var nw = cv.clientWidth || innerWidth, nh = cv.clientHeight || innerHeight;
+      if (seededW && Math.abs(nw - seededW) < 2) {        // height-only change: keep nodes and packets
+        if (nh !== H) { H = nh; cv.height = H; nodes.forEach(function(n){ if (n.y > H + 20) n.y = Math.random() * H; }); }
+        return;
+      }
+      W = nw; H = nh; cv.width = W; cv.height = H; seededW = W;
       var n = Math.min(LITE ? 26 : 70, Math.round(W * H / (LITE ? 15000 : 21000)));
       D = LITE ? 150 : 180; nodes = []; packets = [];
       for (var i = 0; i < n; i++) {
@@ -1476,10 +1482,10 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
       packets.push({a:a, b:b, t:0, v:0.010 + Math.random() * 0.012, hot:Math.random() < 0.6, hops:hops == null ? 2 + (Math.random() * 5 | 0) : hops});
     }
     var heroOn = true;
-    if (LITE && "IntersectionObserver" in window) new IntersectionObserver(function(es){ heroOn = es[0].intersectionRatio > 0.35; }, {threshold:[0, .35, .6]}).observe(document.getElementById("inicio"));
+    if (LITE && "IntersectionObserver" in window) new IntersectionObserver(function(es){ heroOn = es[0].intersectionRatio > 0.6; }, {threshold:[0, .35, .6, .8]}).observe(document.getElementById("inicio"));
     function frame(now){
       raf = requestAnimationFrame(frame);
-      if (LITE) { if (heroOn && last) return; if (now - (G.t || 0) < (SCROLLING ? 90 : 50)) return; G.t = now; }
+      if (LITE) { if (heroOn && last) return; if (now - (G.t || 0) < 50) return; G.t = now; }
       var dt = Math.min(60, now - (last || now)); last = now; var k = dt / 16;
       ctx.clearRect(0, 0, W, H);
       var i, j, a, b, dx, dy, d2, D2 = D * D;
@@ -1584,7 +1590,9 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
       });
     }
     function size(){
-      var r = hero.getBoundingClientRect(); W = r.width; H = r.height;
+      var r = hero.getBoundingClientRect();
+      if (W && Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 2) return;
+      W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       build(); drawLayer(); pulses = [];
     }
@@ -1642,7 +1650,9 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
     var HQ = [-22.9, -43.1];
     var HUBS = [[-23.5,-46.6],[-15.8,-47.9],[-30.0,-51.2],[-3.7,-38.5],[-12.9,-38.5],[-33.4,-70.6],[4.7,-74.1],[19.4,-99.1],[25.8,-80.2],[40.7,-74.0],[37.8,-122.4],[38.7,-9.1],[51.5,-0.1],[50.1,8.7],[40.4,-3.7],[25.2,55.3],[1.35,103.8],[35.7,139.7],[-33.9,151.2],[-26.2,28.0],[6.5,3.4],[55.7,37.6],[28.6,77.2]];
     function size(){
-      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      var r = cv.getBoundingClientRect();
+      if (W && Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 2) return;
+      W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layer.width = W * dpr; layer.height = H * dpr; lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var cw = W / COLS, ch = H / ROWS, rad = Math.max(0.8, Math.min(cw, ch) * 0.3);
@@ -1717,6 +1727,7 @@ footer{border-top:1px solid var(--line);background:#020815;padding:56px 0 28px}
   var rot = 0, tiltX = -0.32, mx = 0, my = 0, tmx = 0, tmy = 0;
   function size(){
     var r = box.getBoundingClientRect();
+    if (S && Math.abs(r.width - S) < 2) return;
     S = r.width;
     cv.width = S * dpr; cv.height = S * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
